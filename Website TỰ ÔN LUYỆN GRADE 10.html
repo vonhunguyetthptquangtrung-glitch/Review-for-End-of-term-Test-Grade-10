@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>English 10 End-Term Quest</title>
+<!-- END-TERM QUEST — ôn tập cuối kỳ I tiếng Anh 10 (Global Success, Unit 1–5), một file HTML. -->
+<style>
+:root{color-scheme:dark;
+  --accent:#a855f7; --accent2:#ec4899;
+  --bg1:#0f1a3a; --bg2:#1b1146;
+  --glass:rgba(255,255,255,.08); --line:rgba(255,255,255,.16);
+  --text:#f4f6ff; --muted:#b9c0e0;
+  --ok:#22c55e; --ok-bg:rgba(34,197,94,.16); --bad:#f87171; --bad-bg:rgba(248,113,113,.15);
+  --listen:#38bdf8; --lang:#f59e0b; --sign:#ef4444; --read:#22c55e; --write:#a78bfa;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);
+  background:radial-gradient(900px 500px at 10% -10%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%),
+  radial-gradient(800px 500px at 110% 10%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 60%),
+  linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;font-size:16px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding-top:12px;padding-bottom:90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+header.top .brand{font-weight:900;font-size:22px;letter-spacing:.5px;line-height:1.05;
+  background:linear-gradient(90deg,#fff,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top .sub{font-size:13px;color:var(--muted)}
+header.top .home{margin-left:auto}
+@media(max-width:480px){header.top .hm{display:none}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px)}
+.screen{display:none;animation:fade .3s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nofx .screen{animation:none}
+h2{margin:4px 0 12px;font-size:21px}
+h3{margin:14px 0 8px;font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.btn{min-height:46px;padding:10px 18px;border-radius:14px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px}
+@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+/* Trang chủ */
+.hero{display:flex;gap:14px;align-items:center}
+.bubble{position:relative;background:#fff;color:#1d2240;border-radius:16px;padding:10px 14px;font-weight:600;font-size:15px}
+.bubble:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.mascot{width:88px;height:88px;flex:none;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.nofx .mascot{animation:none}
+.ring{width:84px;height:84px;flex:none}
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(min-width:620px){.stations{grid-template-columns:repeat(5,1fr)}}
+.station{border-radius:18px;padding:12px 10px;text-align:center;background:var(--glass);border:1px solid var(--line);transition:transform .15s}
+.station:hover{transform:translateY(-3px)}
+.station svg{width:54px;height:54px}
+.station .nm{font-weight:800;margin-top:4px}
+.station .st{font-size:18px;letter-spacing:2px}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ok),#a3e635)}
+.menu{display:grid;gap:10px;margin-top:14px}
+@media(min-width:620px){.menu{grid-template-columns:1fr 1fr}}
+.menu .btn{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left}
+.menu .btn b{font-size:22px}
+.code{display:flex;gap:8px;align-items:center;margin-top:10px}
+input.txt,textarea.txt{width:100%;background:rgba(255,255,255,.92);color:#1d2240;border:2px solid transparent;border-radius:12px;padding:10px 12px;font:inherit}
+input.txt:focus,textarea.txt:focus{outline:none;border-color:var(--accent)}
+.code input{max-width:150px}
+/* Danh sách phần */
+.part{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--glass);border:1px solid var(--line);margin-bottom:10px;width:100%;text-align:left}
+.part .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none}
+.part .tt{font-weight:800}
+.part .gr{flex:1}
+/* Câu hỏi */
+.q{padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-bottom:12px}
+.q .qn{font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px}
+.q .qt{font-size:17px;font-weight:600;margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+@media(min-width:620px){.opts.c2{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);min-height:46px;transition:background .15s}
+.opt .L{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:800;font-size:14px;flex:none}
+.opt.sel{background:color-mix(in srgb,var(--accent) 40%,transparent);border-color:var(--accent)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)} .opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)} .opt.wrong .L{background:var(--bad);color:#fff}
+.locked .opt{pointer-events:none}
+.pr u{text-decoration:none;border-bottom:3px solid #fde047;font-weight:800;color:#fff7c2}
+.tfrow{display:flex;gap:10px}
+.tfrow .opt{flex:1;justify-content:center;font-weight:800}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:15px;display:none}
+.fb.on{display:block}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.fb .ans{font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.prompt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.prompt .pre{font-weight:700;color:#fde68a}
+.orig{background:rgba(0,0,0,.18);border-radius:10px;padding:8px 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border-radius:12px;border:1px dashed var(--line)}
+.chips.ans{background:rgba(255,255,255,.05);border-style:solid}
+.chip{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid var(--line);font-weight:600}
+.chip.used{opacity:.25;pointer-events:none}
+.chips.line .chip{width:100%;text-align:left}
+.chip .sp{color:#fde68a;font-weight:800}
+.passage{background:rgba(255,255,255,.93);color:#1d2240;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.6;margin-bottom:12px}
+.passage .blank{display:inline-block;min-width:54px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent)}
+.passage h4{margin:0 0 6px;color:#1d2240}
+.selfrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+/* Biển báo (không dùng) */
+.signbox{display:flex;justify-content:center;margin:4px 0 12px}
+.sign{min-width:220px;max-width:320px;border-radius:14px;padding:14px 16px;text-align:center;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 20px rgba(0,0,0,.35);position:relative}
+.sign .ico{font-size:40px;line-height:1;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;margin-bottom:6px;position:relative}
+.sign .ln{display:block;font-size:17px}
+.sign .ln:not(:first-of-type){font-size:15px;font-weight:700}
+.sign.no{background:#fff;color:#b91c1c;border:6px solid #dc2626}
+.sign.no .ico{border:5px solid #dc2626}
+.sign.no .ico:after{content:"";position:absolute;width:70px;height:5px;background:#dc2626;transform:rotate(-45deg)}
+.sign.info{background:linear-gradient(160deg,#1d4ed8,#1e3a8a);color:#fff;border:4px solid #fff}
+.sign.info .ico{background:rgba(255,255,255,.15)}
+.sign.warn{background:#facc15;color:#1f2937;border:5px solid #1f2937}
+.sign.notice{background:#fef9c3;color:#3f2d12;border-radius:6px;transform:rotate(-1.2deg);border:1px solid #e7d98a}
+.sign.notice:before{content:"📌";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:22px}
+/* Nghe */
+.player{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(167,139,250,.2));border:1px solid var(--line);margin-bottom:12px}
+.player .pb{width:58px;height:58px;border-radius:50%;background:#fff;color:#1d2240;font-size:24px;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.player .pg{flex:1}
+.player .track{height:10px;border-radius:10px;background:rgba(255,255,255,.2);overflow:hidden;cursor:pointer}
+.player .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--listen),#a78bfa)}
+.player .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+.eq i{width:4px;background:var(--listen);border-radius:2px;height:6px}
+.playing .eq i{animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{50%{height:24px}}
+.script{display:none;background:rgba(0,0,0,.2);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.script.on{display:block}
+.script p{margin:4px 0}
+.script b{color:#fde68a}
+/* Thi thử */
+.timer{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;margin:-4px -4px 12px;border-radius:14px;background:rgba(15,26,58,.92);border:1px solid var(--line)}
+.timer .clock{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.timer .done{margin-left:auto}
+.sec{margin:18px 0 8px;padding:8px 12px;border-radius:12px;font-weight:900;letter-spacing:.5px}
+.score{font-size:64px;font-weight:900;line-height:1;background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pbar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;margin:8px 0}
+.pbar .bar{height:14px;margin:0}
+/* Phiếu */
+.ticket{background:#fff;color:#1d2240;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.ticket:before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.ticket .big{font-size:56px;font-weight:900;color:var(--accent)}
+.ticket table{width:100%;border-collapse:collapse;margin-top:8px}
+.ticket td{padding:6px 4px;border-bottom:1px solid #e5e7f0}
+.ticket td:last-child{text-align:right;font-weight:800}
+.demo{background:#f59e0b;color:#111;font-weight:900;text-align:center;border-radius:10px;padding:4px;margin-bottom:10px}
+/* Sổ tay */
+.notes h3{color:var(--accent)}
+.notes .ln{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:6px}
+.notes .ln b{color:#fde68a}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}
+.dots i.ok{background:var(--ok)} .dots i.bad{background:var(--bad)} .dots i.cur{background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 60%,transparent)}
+footer.draft{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:12px;padding:6px;background:rgba(10,14,35,.85);color:#fde68a;z-index:9}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:#1d2240;font-weight:800;padding:10px 16px;border-radius:14px;z-index:30;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+    <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e7f7"/></linearGradient>
+  </defs>
+</svg>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <header class="top">
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#gA)"/><path d="M14 33V15l10 11 10-11v18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="brand">END-TERM QUEST</div><div class="sub">English 10 · Ôn tập cuối kỳ I</div></div>
+    <button class="btn ghost small home" onclick="go('home')">🏠<span class="hm"> Trang chủ</span></button>
+  </header>
+
+  <section class="screen" id="s-home"></section>
+  <section class="screen" id="s-station"></section>
+  <section class="screen" id="s-practice"></section>
+  <section class="screen" id="s-test"></section>
+  <section class="screen" id="s-result"></section>
+  <section class="screen" id="s-notes"></section>
+  <section class="screen" id="s-ticket"></section>
+  <section class="screen" id="s-paper"></section>
+  <section class="screen" id="s-speak"></section>
+</div>
+<footer class="draft">Không thu tên, không lưu dữ liệu lên máy chủ · Bài nghe đọc bằng giọng máy của trình duyệt</footer>
+
+<script>
+const DATA = {"grade": "10", "title": "English 10", "units": "Global Success 10 · Unit 1 Family life · Unit 2 Humans and the environment · Unit 3 Music · Unit 4 For a better community · Unit 5 Inventions", "notes": ["## Unit 1 – Family life (Family life)", "Từ vựng: breadwinner (trụ cột kinh tế), homemaker (người nội trợ), housework, chores, groceries (đồ tạp hoá), heavy lifting, laundry (giặt giũ), washing-up (rửa bát), rubbish (rác)", "Cụm hay gặp: do the cooking, look after, take care of, put out the rubbish, family routines, family values", "Ngữ pháp: thì hiện tại đơn (thói quen, sự thật) vs hiện tại tiếp diễn (đang diễn ra lúc nói). Động từ chỉ trạng thái (like, know, want, need) thường không dùng tiếp diễn.", "Phát âm: phụ âm ghép /br/, /kr/, /tr/ (bread, crash, train)", "Đọc và nói: lợi ích của việc làm việc nhà (responsibility, gratitude, bonds, character); nêu lí do trẻ nên / không nên làm việc nhà", "## Unit 2 – Humans and the environment", "Từ vựng: household appliances (đồ gia dụng), energy (năng lượng), carbon footprint (dấu chân carbon), litter (rác vứt bừa), eco-friendly (thân thiện với môi trường), organic food (thực phẩm hữu cơ), reduce, recycle, pollution, raise awareness", "Cụm hay gặp: clean up, set up, adopt a greener lifestyle, reduce your carbon footprint, go green", "Ngữ pháp: will (quyết định ngay lúc nói, dự đoán không có căn cứ rõ) vs be going to (kế hoạch đã định, dự đoán có căn cứ). Câu bị động: be + V3 (is/are/was/were/will be).", "Phát âm: phụ âm ghép /kl/, /pl/, /gr/, /pr/ (clean, plant, green, protect)", "Đọc và nói: cách sống xanh; lời khuyên (You should… / Should I… / What should I do?)", "## Unit 3 – Music", "Từ vựng: perform (biểu diễn), judge (giám khảo), audience (khán giả), talented (tài năng), single (đĩa đơn), folk songs (dân ca), instrument (nhạc cụ), festival (lễ hội âm nhạc), competition (cuộc thi)", "Ngữ pháp: câu ghép với and / but / or / so. To-infinitive và bare infinitive: decide / want / plan + to V; let / make + V (không 'to').", "Phát âm: trọng âm trong từ hai âm tiết (singer, relax → nhấn âm 1; perform, attract → nhấn âm 2)", "Đọc và nói: một chương trình truyền hình âm nhạc; giới thiệu ca sĩ yêu thích", "## Unit 4 – For a better community", "Từ vựng: donate (quyên góp), volunteer (tình nguyện viên), generous (hào phóng), remote (hẻo lánh), benefit (có lợi), charity (từ thiện), homeless (vô gia cư), community development", "Ngữ pháp: quá khứ đơn vs quá khứ tiếp diễn; when (hành động xen vào) và while (hành động đang diễn ra). Tính từ đuôi -ed (cảm xúc của người) vs -ing (tính chất của vật/việc); -ful (có) vs -less (không có).", "Phát âm: trọng âm trong từ hai âm tiết cùng cách viết nhưng khác loại từ (record, increase, present)", "Viết: thư xin làm tình nguyện viên (nêu vị trí, lí do, thời gian có thể làm việc)", "## Unit 5 – Inventions", "Từ vựng: device (thiết bị), experiment (thí nghiệm), laboratory (phòng thí nghiệm), robot, artificial intelligence (AI), vacuum cleaner, charge (sạc), button, stain (vết bẩn), processor, RAM, storage", "Ngữ pháp: hiện tại hoàn thành (have/has + V3): just, already, yet, ever, never, since (mốc thời gian), for (khoảng thời gian). Danh động từ và to-infinitive: enjoy / avoid + V-ing; decide / hope + to V.", "Phát âm: trọng âm trong danh từ ba âm tiết (scientist, memory, inventor, telescope)", "Nói: giới thiệu một phát minh (What is it? What is it used for? How important is it?)", "## Mẹo làm bài", "Dấu hiệu thì: every day / usually (hiện tại đơn) · now / right now / Look! (hiện tại tiếp diễn) · last night / ago (quá khứ đơn) · since / yet / just / ever (hiện tại hoàn thành)", "Nghe đúng/sai: câu trong đề thường nói lại ý bằng từ khác. Đọc trước các câu rồi mới nghe.", "Đọc hiểu: trả lời đúng ý, và tìm đúng câu chứa thông tin trong bài trước khi chọn đáp án.", "Viết lại câu: giữ nguyên nghĩa và dùng đúng từ đã cho; nếu không chắc, kiểm tra lại thì và dạng từ."], "tips": ["Dấu hiệu thì: every day / usually (hiện tại đơn) · now / right now / Look! (hiện tại tiếp diễn) · last night / ago (quá khứ đơn) · since / yet / just / ever (hiện tại hoàn thành)", "Nghe đúng/sai: câu trong đề thường nói lại ý bằng từ khác. Đọc trước các câu rồi mới nghe.", "Đọc hiểu: trả lời đúng ý, và tìm đúng câu chứa thông tin trong bài trước khi chọn đáp án.", "Viết lại câu: giữ nguyên nghĩa và dùng đúng từ đã cho; nếu không chắc, kiểm tra lại thì và dạng từ."], "parts": {"listen": [{"group": 1, "id": "listen-L1", "kind": "tf", "title": "Family routines on a talk show", "lines": [{"name": "Host", "text": "Welcome back to Home Talk! Today our guest is Ms. Thu, a mother of two."}, {"name": "Ms. Thu", "text": "Thank you. Our family has three routines that keep us close. First, we have dinner together every evening, and nobody uses a phone at the table."}, {"name": "Host", "text": "That sounds lovely. What is the second routine?"}, {"name": "Ms. Thu", "text": "On Sunday mornings, my husband makes pancakes, and the children clean their rooms. After that, we go for a walk in the park."}, {"name": "Host", "text": "And the third?"}, {"name": "Ms. Thu", "text": "Every month, my older son teaches his little sister to cook one new dish. She is only eight, but she already makes a very good soup!"}], "items": [{"type": "tf", "q": "Ms. Thu has two children.", "answer": "T", "expl": "Con trai lớn và em gái tám tuổi.", "id": "listen-L1-1"}, {"type": "tf", "q": "Her family has dinner together every evening.", "answer": "T", "expl": "'we have dinner together every evening.'", "id": "listen-L1-2"}, {"type": "tf", "q": "Her husband makes pancakes on Saturdays.", "answer": "F", "expl": "Bố làm bánh kếp vào sáng Chủ nhật (Sunday mornings).", "id": "listen-L1-3"}, {"type": "tf", "q": "The little sister is eight years old.", "answer": "T", "expl": "'She is only eight.'", "id": "listen-L1-4"}, {"type": "tf", "q": "The family goes for a walk in the park every evening.", "answer": "F", "expl": "Đi dạo vào Chủ nhật, không phải mỗi tối.", "id": "listen-L1-5"}]}, {"group": 1, "id": "listen-L2", "kind": "mc", "title": "Teenagers and housework", "lines": [{"name": "Reporter", "text": "Why do you think teenagers should help with housework?"}, {"name": "Long", "text": "Because it teaches responsibility. I started doing the laundry when I was ten, and now I can manage my time much better."}, {"name": "Reporter", "text": "Do you ever find it boring?"}, {"name": "Long", "text": "Sometimes. But when I wash the dishes, I appreciate how hard my mum works. I also listen to music while I work, so it is more fun."}], "items": [{"type": "mc", "q": "Why does Long think housework is useful?", "options": ["It makes him rich.", "It teaches him responsibility.", "It helps him win prizes.", "It takes him to new places."], "answer": 1, "expl": "'Because it teaches responsibility.'", "id": "listen-L2-1"}, {"type": "mc", "q": "When did Long start doing the laundry?", "options": ["At five", "At ten", "At fifteen", "Last year"], "answer": 1, "expl": "'when I was ten.'", "id": "listen-L2-2"}, {"type": "mc", "q": "What does Long appreciate when he washes the dishes?", "options": ["his mum's hard work", "the new kitchen", "the cleaning products", "the neighbours"], "answer": 0, "expl": "'I appreciate how hard my mum works.'", "id": "listen-L2-3"}, {"type": "mc", "q": "How does Long make housework more fun?", "options": ["He invites friends.", "He plays video games.", "He listens to music.", "He sings for his family."], "answer": 2, "expl": "'I also listen to music while I work.'", "id": "listen-L2-4"}, {"type": "mc", "q": "What is the reporter asking about?", "options": ["whether Long likes school", "whether housework is ever boring", "where Long lives", "what Long wants to study"], "answer": 1, "expl": "'Do you ever find it boring?'", "id": "listen-L2-5"}]}, {"group": 1, "id": "listen-L3", "kind": "tf", "title": "A Go Green Day announcement", "lines": [{"name": "Announcer", "text": "Attention, everyone! The Green Club is organising a Go Green Day next Saturday at the city park."}, {"name": "Announcer", "text": "Volunteers will plant twenty young trees near the lake. Anyone who arrives before eight o'clock will get a free breakfast."}, {"name": "Announcer", "text": "Students who bring their own water bottles will receive a small prize. Please bring gloves and wear comfortable shoes."}, {"name": "Announcer", "text": "Registration is free, but you must sign up by Thursday on the school website."}], "items": [{"type": "tf", "q": "The event will take place in the city park.", "answer": "T", "expl": "'at the city park.'", "id": "listen-L3-1"}, {"type": "tf", "q": "Volunteers will plant thirty trees.", "answer": "F", "expl": "Trồng hai mươi cây (twenty).", "id": "listen-L3-2"}, {"type": "tf", "q": "Anyone who arrives before eight gets a free breakfast.", "answer": "T", "expl": "'will get a free breakfast.'", "id": "listen-L3-3"}, {"type": "tf", "q": "Everyone who attends receives a prize.", "answer": "F", "expl": "Chỉ học sinh mang bình nước riêng mới được thưởng.", "id": "listen-L3-4"}, {"type": "tf", "q": "Registration costs money.", "answer": "F", "expl": "'Registration is free.'", "id": "listen-L3-5"}]}, {"group": 1, "id": "listen-L4", "kind": "mc", "title": "Our school's carbon footprint", "lines": [{"name": "Teacher", "text": "Today we will talk about the carbon footprint of our school. It is the amount of carbon dioxide produced by our activities."}, {"name": "Teacher", "text": "Last year, our footprint was high because we used too much electricity in the classrooms. Our science students measured it. Lights and computers were the biggest sources."}, {"name": "Teacher", "text": "To reduce it, turn off the lights when you leave a room, and use the stairs instead of the lift. Next month, the club will start a switch-off competition between classes."}], "items": [{"type": "mc", "q": "What is the main topic of the talk?", "options": ["school sports", "the school's carbon footprint", "school lunches", "the school library"], "answer": 1, "expl": "'Today we will talk about the carbon footprint of our school.'", "id": "listen-L4-1"}, {"type": "mc", "q": "What caused the high footprint last year?", "options": ["too many trees", "using too much electricity", "too many buses", "paper waste"], "answer": 1, "expl": "'we used too much electricity in the classrooms.'", "id": "listen-L4-2"}, {"type": "mc", "q": "Which two things were the biggest sources?", "options": ["lights and computers", "fans and bikes", "buses and fridges", "printers and tables"], "answer": 0, "expl": "'Lights and computers were the biggest sources.'", "id": "listen-L4-3"}, {"type": "mc", "q": "What can students do to reduce the footprint?", "options": ["use the lift", "leave lights on", "use the stairs", "buy more computers"], "answer": 2, "expl": "'use the stairs instead of the lift.'", "id": "listen-L4-4"}, {"type": "mc", "q": "What will happen next month?", "options": ["a sports day", "a switch-off competition", "a science fair", "a school trip"], "answer": 1, "expl": "'the club will start a switch-off competition.'", "id": "listen-L4-5"}]}, {"group": 1, "id": "listen-L5", "kind": "tf", "title": "An interview about a music festival", "lines": [{"name": "Interviewer", "text": "Today we talk with Lan, who is organising the International Youth Music Festival this year. Lan, when does it start?"}, {"name": "Lan", "text": "It starts on the fifteenth of May, and it lasts for three days. It will take place at Riverside Hall in Hue."}, {"name": "Interviewer", "text": "Are there any bands from abroad?"}, {"name": "Lan", "text": "Yes, there are twelve bands from six countries. There are also workshops where young musicians can learn traditional instruments. The workshops are free, but students must register in advance."}], "items": [{"type": "tf", "q": "The festival lasts for three days.", "answer": "T", "expl": "'it lasts for three days.'", "id": "listen-L5-1"}, {"type": "tf", "q": "The festival takes place at a school in Hue.", "answer": "F", "expl": "Diễn ra ở Riverside Hall, không phải trường học.", "id": "listen-L5-2"}, {"type": "tf", "q": "Bands from six countries will perform.", "answer": "T", "expl": "'twelve bands from six countries.'", "id": "listen-L5-3"}, {"type": "tf", "q": "The workshops are free.", "answer": "T", "expl": "'The workshops are free.'", "id": "listen-L5-4"}, {"type": "tf", "q": "Students do not need to register for the workshops.", "answer": "F", "expl": "'students must register in advance.'", "id": "listen-L5-5"}]}, {"group": 1, "id": "listen-L6", "kind": "mc", "title": "A talent show judge", "lines": [{"name": "Host", "text": "Our guest today is Mr. Binh, a judge on a TV music competition."}, {"name": "Binh", "text": "The show started in 2015. Singers from all over the country audition, and the best ones perform live in front of an audience."}, {"name": "Binh", "text": "After each performance, the judges give scores. The top three singers from the semi-final go on to the final, where viewers vote by text message."}, {"name": "Binh", "text": "Last season, the winner was a seventeen-year-old guitarist who wrote all of his own songs."}], "items": [{"type": "mc", "q": "When did the show start?", "options": ["2005", "2010", "2015", "2020"], "answer": 2, "expl": "'The show started in 2015.'", "id": "listen-L6-1"}, {"type": "mc", "q": "Who gives scores after each performance?", "options": ["the audience", "the judges", "the contestants", "the host"], "answer": 1, "expl": "'the judges give scores.'", "id": "listen-L6-2"}, {"type": "mc", "q": "How many singers go on to the final from the semi-final?", "options": ["one", "two", "three", "five"], "answer": 2, "expl": "'The top three singers from the semi-final.'", "id": "listen-L6-3"}, {"type": "mc", "q": "How do viewers vote in the final?", "options": ["by text message", "by post", "on television", "by raising hands"], "answer": 0, "expl": "'viewers vote by text message.'", "id": "listen-L6-4"}, {"type": "mc", "q": "What was special about last season's winner?", "options": ["He sang folk songs.", "He played guitar and wrote his own songs.", "He was a judge.", "He was over thirty."], "answer": 1, "expl": "'a seventeen-year-old guitarist who wrote all of his own songs.'", "id": "listen-L6-5"}]}, {"group": 1, "id": "listen-L7", "kind": "tf", "title": "A volunteer job announcement", "lines": [{"name": "Announcer", "text": "Are you a student who likes helping people? The Hope Community Centre is looking for volunteers to help older people in our district."}, {"name": "Announcer", "text": "Volunteers will read to them, cook simple meals, and organise games. You must be sixteen or older, and you should be free on Saturday mornings."}, {"name": "Announcer", "text": "No experience is needed, because we will train you before you start. The training takes place next Tuesday at three in the afternoon. Please visit our office to register."}], "items": [{"type": "tf", "q": "The centre needs volunteers to help older people.", "answer": "T", "expl": "'to help older people in our district.'", "id": "listen-L7-1"}, {"type": "tf", "q": "Volunteers must be at least sixteen years old.", "answer": "T", "expl": "'sixteen or older.'", "id": "listen-L7-2"}, {"type": "tf", "q": "Volunteers should be free on Saturday afternoons.", "answer": "F", "expl": "Là buổi sáng thứ Bảy (Saturday mornings).", "id": "listen-L7-3"}, {"type": "tf", "q": "Previous experience is required.", "answer": "F", "expl": "'No experience is needed.'", "id": "listen-L7-4"}, {"type": "tf", "q": "Volunteers will receive training before they start.", "answer": "T", "expl": "'we will train you before you start.'", "id": "listen-L7-5"}]}, {"group": 1, "id": "listen-L8", "kind": "mc", "title": "A school volunteer club", "lines": [{"name": "Quang", "text": "Hello, I'm Quang, the president of the Volunteer Club. We were founded ten years ago, and we now have eighty members."}, {"name": "Quang", "text": "Every month, we sell handmade bracelets at the school gate, and the money helps an orphanage near our school. On the first Sunday of each month, members cook lunch for homeless people in the city."}, {"name": "Quang", "text": "We also run a book drive for children in mountain villages. New members must attend two activities before they can vote in club decisions."}], "items": [{"type": "mc", "q": "How long ago was the club founded?", "options": ["five years", "ten years", "fifteen years", "twenty years"], "answer": 1, "expl": "'We were founded ten years ago.'", "id": "listen-L8-1"}, {"type": "mc", "q": "How many members does the club have?", "options": ["forty", "eighty", "one hundred", "twenty"], "answer": 1, "expl": "'we now have eighty members.'", "id": "listen-L8-2"}, {"type": "mc", "q": "What do the members sell?", "options": ["books", "cakes", "handmade bracelets", "flowers"], "answer": 2, "expl": "'we sell handmade bracelets at the school gate.'", "id": "listen-L8-3"}, {"type": "mc", "q": "When do the members cook lunch for homeless people?", "options": ["every Sunday", "the first Sunday of each month", "every Saturday", "on public holidays"], "answer": 1, "expl": "'On the first Sunday of each month.'", "id": "listen-L8-4"}, {"type": "mc", "q": "What must new members do before they can vote?", "options": ["pay a fee", "attend two activities", "bring a friend", "write an essay"], "answer": 1, "expl": "'must attend two activities before they can vote.'", "id": "listen-L8-5"}]}, {"group": 1, "id": "listen-L9", "kind": "tf", "title": "How to use a RoboVacuum", "lines": [{"name": "Staff", "text": "Welcome to the RoboVacuum guide. Before the first use, charge the device for about three hours."}, {"name": "Staff", "text": "To start cleaning, press the big round button on the top. The robot can clean one room in about fifty minutes."}, {"name": "Staff", "text": "If it finds a stain on the floor, it stops and beeps. Wipe the stain with a cloth, then press the button again. Keep the robot away from stairs, because it cannot see the edges."}], "items": [{"type": "tf", "q": "The device should be charged for three hours before the first use.", "answer": "T", "expl": "'charge the device for about three hours.'", "id": "listen-L9-1"}, {"type": "tf", "q": "Pressing the round button on the top starts the cleaning.", "answer": "T", "expl": "'press the big round button on the top.'", "id": "listen-L9-2"}, {"type": "tf", "q": "The robot can clean a whole house in fifty minutes.", "answer": "F", "expl": "Chỉ dọn một phòng trong khoảng 50 phút.", "id": "listen-L9-3"}, {"type": "tf", "q": "The robot stops and beeps when it finds a stain.", "answer": "T", "expl": "'it stops and beeps.'", "id": "listen-L9-4"}, {"type": "tf", "q": "The robot can safely go down the stairs.", "answer": "F", "expl": "Phải để xa cầu thang vì nó không nhìn thấy mép.", "id": "listen-L9-5"}]}, {"group": 1, "id": "listen-L10", "kind": "mc", "title": "Buying a laptop", "lines": [{"name": "Assistant", "text": "Do you need the laptop for work or for study?"}, {"name": "Mina", "text": "Mostly for study, but I also edit photos sometimes, so I need a lot of memory."}, {"name": "Assistant", "text": "Then this model has sixteen gigabytes of RAM. It weighs only two kilos, so it is easy to carry."}, {"name": "Mina", "text": "That's good. And the price?"}, {"name": "Assistant", "text": "It costs fifteen million dong, but it is on sale this week."}, {"name": "Mina", "text": "I'll think about it and come back tomorrow."}], "items": [{"type": "mc", "q": "What does Mina mainly need the laptop for?", "options": ["gaming", "study", "shopping", "making films"], "answer": 1, "expl": "'Mostly for study.'", "id": "listen-L10-1"}, {"type": "mc", "q": "Why does Mina need a lot of memory?", "options": ["to play games", "to edit photos", "to store music", "to watch films"], "answer": 1, "expl": "'I also edit photos sometimes.'", "id": "listen-L10-2"}, {"type": "mc", "q": "How heavy is the laptop?", "options": ["two kilos", "five kilos", "fifteen kilos", "one kilo"], "answer": 0, "expl": "'It weighs only two kilos.'", "id": "listen-L10-3"}, {"type": "mc", "q": "What is special about the price?", "options": ["It is free.", "It is on sale this week.", "It is very expensive.", "It is the same as last year."], "answer": 1, "expl": "'it is on sale this week.'", "id": "listen-L10-4"}, {"type": "mc", "q": "What will Mina do next?", "options": ["buy it now", "ask for a discount", "think about it and come back tomorrow", "call her parents"], "answer": 2, "expl": "'I'll think about it and come back tomorrow.'", "id": "listen-L10-5"}]}], "pron": [{"type": "pr", "q": "", "options": ["[br]ead", "[br]ight", "[tr]ain", "[br]ush"], "answer": 2, "expl": "train /treɪn/ có âm /tr/; bread, bright, brush đều có âm /br/. (Unit 1)", "id": "pron-1"}, {"type": "pr", "q": "", "options": ["[cr]ab", "[cr]owd", "[gr]ass", "[cr]ayon"], "answer": 2, "expl": "grass /ɡrɑːs/ có âm /gr/; crab, crowd, crayon đều có âm /kr/. (Unit 1)", "id": "pron-2"}, {"type": "pr", "q": "", "options": ["[tr]ack", "[tr]ip", "[tr]ee", "[kr]eam"], "answer": 3, "expl": "cream /kriːm/ có âm /kr/; track, trip, tree đều có âm /tr/. (Unit 1)", "id": "pron-3"}, {"type": "pr", "q": "", "options": ["[pl]ace", "[pl]astic", "[cl]ean", "[pl]ant"], "answer": 2, "expl": "clean /kliːn/ có âm /kl/; place, plastic, plant đều có âm /pl/. (Unit 2)", "id": "pron-4"}, {"type": "pr", "q": "", "options": ["[pr]otect", "[pr]oduct", "[gr]een", "[pr]event"], "answer": 2, "expl": "green /ɡriːn/ có âm /gr/; protect, product, prevent đều có âm /pr/. (Unit 2)", "id": "pron-5"}, {"type": "pr", "q": "", "options": ["[pl]ay", "[pl]ease", "[gr]oup", "[pl]astic"], "answer": 2, "expl": "group /ɡruːp/ có âm /gr/; play, please, plastic đều có âm /pl/. (Unit 2)", "id": "pron-6"}, {"type": "pr", "q": "", "qtext": "Chọn từ có trọng âm rơi vào âm tiết khác các từ còn lại (chữ IN HOA là âm tiết được nhấn).", "options": ["MU-sic", "CON-cert", "gui-TAR", "SIN-ger"], "answer": 2, "expl": "Từ hai âm tiết có trọng âm ở âm tiết 1 (MU-sic, CON-cert, SIN-ger); guitar nhấn âm 2 (gui-TAR). (Unit 3)", "id": "pron-7"}, {"type": "pr", "q": "", "qtext": "Chọn từ có trọng âm rơi vào âm tiết khác các từ còn lại (chữ IN HOA là âm tiết được nhấn).", "options": ["RE-cord", "IN-crease", "PRE-sent", "pro-TEST"], "answer": 3, "expl": "record, increase, present (danh từ) nhấn âm 1; protest (động từ) nhấn âm 2. (Unit 4)", "id": "pron-8"}, {"type": "pr", "q": "", "qtext": "Chọn từ có trọng âm rơi vào âm tiết khác các từ còn lại (chữ IN HOA là âm tiết được nhấn).", "options": ["SCI-en-tist", "MEM-o-ry", "in-VEN-tor", "TEL-e-scope"], "answer": 2, "expl": "inventor nhấn âm 2 (in-VEN-tor); scientist, memory, telescope nhấn âm 1. Danh từ ba âm tiết. (Unit 5)", "id": "pron-9"}], "gram": [{"type": "mc", "q": "My mother ___ breakfast for the whole family every morning.", "options": ["cooks", "is cooking", "cook", "cooking"], "answer": 0, "expl": "every morning → thói quen → hiện tại đơn; chủ ngữ số ít: cooks.", "id": "gram-1"}, {"type": "mc", "q": "Listen! Someone ___ at the door right now.", "options": ["knocks", "is knocking", "knock", "knocked"], "answer": 1, "expl": "Listen! và right now → hiện tại tiếp diễn.", "id": "gram-2"}, {"type": "mc", "q": "My sister and I ___ the dishes after dinner every day.", "options": ["wash", "are washing", "washes", "is washing"], "answer": 0, "expl": "every day → hiện tại đơn; 'my sister and I' là số nhiều → wash.", "id": "gram-3"}, {"type": "mc", "q": "Look! Grandpa ___ a story to the children in the living room.", "options": ["tells", "is telling", "tell", "has told"], "answer": 1, "expl": "Look! → hành động đang diễn ra → hiện tại tiếp diễn.", "id": "gram-4"}, {"type": "mc", "q": "We ___ to the countryside every summer to visit our relatives.", "options": ["go", "are going", "is going", "went"], "answer": 0, "expl": "every summer → thói quen → hiện tại đơn.", "id": "gram-5"}, {"type": "mc", "q": "Be quiet! The baby ___ now.", "options": ["sleeps", "is sleeping", "sleep", "slept"], "answer": 1, "expl": "Be quiet! và now → hiện tại tiếp diễn.", "id": "gram-6"}, {"type": "mc", "q": "Ms. Lan ___ her two children on Saturdays.", "options": ["looks after", "is looking after", "look after", "looking after"], "answer": 0, "expl": "on Saturdays → thói quen; Ms. Lan (số ít) → looks after (= take care of).", "id": "gram-7"}, {"type": "mc", "q": "Dad doesn't ___ the car on Sundays.", "options": ["drives", "drive", "is driving", "driving"], "answer": 1, "expl": "doesn't + động từ nguyên mẫu (không thêm -s).", "id": "gram-8"}, {"type": "mc", "q": "Look at those dark clouds! It ___ rain soon.", "options": ["is going to", "is", "was going to", "goes to"], "answer": 0, "expl": "Dự đoán có dấu hiệu nhìn thấy được → be going to.", "id": "gram-9"}, {"type": "mc", "q": "Oh, the phone is ringing. I ___ answer it.", "options": ["will", "am going to", "am answering", "answer"], "answer": 0, "expl": "Quyết định ngay lúc nói → will.", "id": "gram-10"}, {"type": "mc", "q": "Our class ___ a clean-up campaign at the park next Sunday. We have already booked the buses.", "options": ["will organise", "is going to organise", "organises", "organising"], "answer": 1, "expl": "Kế hoạch đã định trước (đã đặt xe buýt) → be going to.", "id": "gram-11"}, {"type": "mc", "q": "Plastic bags ___ by many supermarkets in our city now.", "options": ["are banned", "ban", "are banning", "have banned"], "answer": 0, "expl": "Chủ ngữ là vật bị cấm → bị động hiện tại: am/is/are + V3.", "id": "gram-12"}, {"type": "mc", "q": "The rubbish in the river ___ by volunteers every week.", "options": ["is collected", "collects", "is collecting", "has collected"], "answer": 0, "expl": "every week → bị động hiện tại đơn: is/are + V3.", "id": "gram-13"}, {"type": "mc", "q": "Many trees ___ along the river last year to protect the riverbank.", "options": ["were planted", "planted", "are planted", "have planted"], "answer": 0, "expl": "last year → bị động quá khứ đơn: was/were + V3.", "id": "gram-14"}, {"type": "mc", "q": "The new recycling bins ___ next month.", "options": ["will install", "will be installed", "are installing", "installed"], "answer": 1, "expl": "next month → bị động tương lai: will be + V3.", "id": "gram-15"}, {"type": "mc", "q": "Solar panels can help us reduce our ___ on fossil fuels.", "options": ["dependence", "dependent", "depend", "dependable"], "answer": 0, "expl": "reduce dependence on = giảm sự phụ thuộc vào (danh từ).", "id": "gram-16"}, {"type": "mc", "q": "I love folk songs, ___ my brother prefers rock music.", "options": ["but", "so", "or", "because"], "answer": 0, "expl": "Hai ý đối lập → but.", "id": "gram-17"}, {"type": "mc", "q": "Should we go to the concert tonight, ___ stay at home and watch it on TV?", "options": ["or", "so", "but", "and"], "answer": 0, "expl": "Lựa chọn giữa hai việc → or.", "id": "gram-18"}, {"type": "mc", "q": "The festival tickets were sold out, ___ we couldn't go in.", "options": ["so", "or", "and", "but"], "answer": 0, "expl": "Kết quả: hết vé nên không vào được → so.", "id": "gram-19"}, {"type": "mc", "q": "Let me ___ you the song I wrote last week.", "options": ["show", "to show", "showing", "shows"], "answer": 0, "expl": "let + động từ nguyên mẫu (không 'to').", "id": "gram-20"}, {"type": "mc", "q": "We decided ___ a band for the school talent show.", "options": ["to form", "form", "forming", "forms"], "answer": 0, "expl": "decide + to V.", "id": "gram-21"}, {"type": "mc", "q": "My music teacher made us ___ the scales every day.", "options": ["practise", "to practise", "practising", "practised"], "answer": 0, "expl": "make + động từ nguyên mẫu (không 'to').", "id": "gram-22"}, {"type": "mc", "q": "The teacher asked the students ___ quietly during the exam.", "options": ["to be", "be", "being", "are"], "answer": 0, "expl": "ask + tân ngữ + to V.", "id": "gram-23"}, {"type": "mc", "q": "I ___ my homework when the power went out last night.", "options": ["was doing", "did", "do", "am doing"], "answer": 0, "expl": "Hành động đang diễn ra thì bị xen vào (when + QKĐ) → quá khứ tiếp diễn.", "id": "gram-24"}, {"type": "mc", "q": "While we ___ dinner, a volunteer knocked on the door.", "options": ["were having", "had", "have", "are having"], "answer": 0, "expl": "while + quá khứ tiếp diễn (hành động đang diễn ra).", "id": "gram-25"}, {"type": "mc", "q": "The children ___ in the park when it started to rain.", "options": ["were playing", "played", "play", "are playing"], "answer": 0, "expl": "Đang chơi thì trời mưa → quá khứ tiếp diễn.", "id": "gram-26"}, {"type": "mc", "q": "She ___ her grandmother's house when she saw the accident.", "options": ["was passing", "passed", "passes", "is passing"], "answer": 0, "expl": "Hành động đang diễn ra (was passing) bị xen vào bởi 'saw' (quá khứ đơn).", "id": "gram-27"}, {"type": "mc", "q": "The volunteer work was very ___; I felt tired but happy.", "options": ["tiring", "tired", "tire", "tires"], "answer": 0, "expl": "-ing: tính chất của việc (làm người ta mệt); -ed: cảm xúc của người.", "id": "gram-28"}, {"type": "mc", "q": "I was ___ to hear that the charity had raised enough money.", "options": ["excited", "exciting", "excite", "excites"], "answer": 0, "expl": "-ed chỉ cảm xúc của người (I was excited).", "id": "gram-29"}, {"type": "mc", "q": "Many people ___ clothes and books to the charity last month.", "options": ["donated", "donate", "donating", "donations"], "answer": 0, "expl": "last month → quá khứ đơn.", "id": "gram-30"}, {"type": "mc", "q": "Recently, engineers ___ a new type of solar-powered car.", "options": ["have built", "built", "build", "are building"], "answer": 0, "expl": "recently → hiện tại hoàn thành: have/has + V3.", "id": "gram-31"}, {"type": "mc", "q": "I have never ___ a robot in real life.", "options": ["seen", "saw", "see", "seeing"], "answer": 0, "expl": "have never + V3 (seen).", "id": "gram-32"}, {"type": "mc", "q": "She has just ___ her homework on the computer.", "options": ["finished", "finish", "finishes", "finishing"], "answer": 0, "expl": "has just + V3.", "id": "gram-33"}, {"type": "mc", "q": "They have used this app ___ 2024.", "options": ["since", "for", "ago", "during"], "answer": 0, "expl": "since + mốc thời gian (since 2024); for + khoảng thời gian.", "id": "gram-34"}, {"type": "mc", "q": "My father has not ___ his old phone yet.", "options": ["replaced", "replace", "replacing", "replaces"], "answer": 0, "expl": "not … yet → hiện tại hoàn thành: has + not + V3.", "id": "gram-35"}, {"type": "mc", "q": "Have you ever ___ a drone?", "options": ["flown", "flew", "fly", "flying"], "answer": 0, "expl": "ever trong câu hỏi hiện tại hoàn thành → V3 (flown).", "id": "gram-36"}, {"type": "mc", "q": "I enjoy ___ science experiments in the laboratory.", "options": ["doing", "to do", "do", "done"], "answer": 0, "expl": "enjoy + V-ing.", "id": "gram-37"}, {"type": "mc", "q": "We decided ___ a robot club at school.", "options": ["to start", "starting", "start", "started"], "answer": 0, "expl": "decide + to V.", "id": "gram-38"}, {"type": "mc", "q": "She avoids ___ the internet late at night.", "options": ["using", "to use", "use", "used"], "answer": 0, "expl": "avoid + V-ing.", "id": "gram-39"}, {"type": "mc", "q": "Switching off ___ when they are not in use saves electricity.", "options": ["household appliances", "carbon footprint", "litter", "energy"], "answer": 0, "expl": "household appliances = đồ gia dụng. (Unit 2)", "id": "gram-40"}, {"type": "mc", "q": "Our family takes the bus to reduce our ___.", "options": ["carbon footprint", "litter", "chores", "groceries"], "answer": 0, "expl": "carbon footprint = lượng khí CO₂ do hoạt động của con người thải ra. (Unit 2)", "id": "gram-41"}, {"type": "mc", "q": "Please don't leave ___ on the ground. Put it in the bin.", "options": ["litter", "energy", "eco-friendly", "awareness"], "answer": 0, "expl": "litter = rác vứt bừa bãi. (Unit 2)", "id": "gram-42"}, {"type": "mc", "q": "Mr. Lam is very ___. He gives money to charity every month.", "options": ["generous", "remote", "homeless", "talented"], "answer": 0, "expl": "generous = hào phóng. (Unit 4)", "id": "gram-43"}, {"type": "mc", "q": "Their village is so ___ that it takes three hours to reach the nearest town.", "options": ["remote", "generous", "eco-friendly", "bustling"], "answer": 0, "expl": "remote = xa xôi, hẻo lánh. (Unit 4)", "id": "gram-44"}, {"type": "mc", "q": "My father is the ___ of the family. He earns money to support everyone.", "options": ["breadwinner", "homemaker", "volunteer", "judge"], "answer": 0, "expl": "breadwinner = người kiếm tiền nuôi gia đình. (Unit 1)", "id": "gram-45"}, {"type": "mc", "q": "The volunteers were very ___ to the local community.", "options": ["helpful", "helpless", "hopeful", "careless"], "answer": 0, "expl": "-ful: đầy (helpful = có ích, hay giúp đỡ). (Unit 4)", "id": "gram-46"}, {"type": "mc", "q": "The children felt ___ when they lost their way in the park.", "options": ["helpful", "helpless", "careful", "colourful"], "answer": 1, "expl": "-less: không có (helpless = bất lực, không có khả năng giúp mình). (Unit 4)", "id": "gram-47"}], "cloze": [{"group": 1, "id": "cloze-C1", "kind": "cloze", "title": "The Pham family's weekend", "lines": [], "text": "Every weekend, the Pham family (1) ___ a special routine. On Saturday mornings, Dad (2) ___ breakfast while the children set the table. In the afternoon, Mum usually (3) ___ the house, and Dad takes the dog for a walk. This week, Mum is busy, so the children (4) ___ the laundry themselves. Right now, Dad (5) ___ a new recipe in the kitchen.", "items": [{"type": "mc", "q": "(1)", "options": ["has", "have", "is having", "had"], "answer": 0, "expl": "Every weekend + thói quen → hiện tại đơn; the Pham family (số ít) → has.", "id": "cloze-C1-1"}, {"type": "mc", "q": "(2)", "options": ["cooks", "is cooking", "cooked", "cook"], "answer": 0, "expl": "On Saturday mornings → thói quen → hiện tại đơn: cooks.", "id": "cloze-C1-2"}, {"type": "mc", "q": "(3)", "options": ["cleans", "is cleaning", "cleaned", "clean"], "answer": 0, "expl": "usually → hiện tại đơn; Mum → cleans.", "id": "cloze-C1-3"}, {"type": "mc", "q": "(4)", "options": ["are doing", "do", "did", "done"], "answer": 0, "expl": "This week (đang diễn ra tạm thời) → hiện tại tiếp diễn: are doing.", "id": "cloze-C1-4"}, {"type": "mc", "q": "(5)", "options": ["tries", "is trying", "try", "tried"], "answer": 1, "expl": "Right now → hiện tại tiếp diễn: is trying.", "id": "cloze-C1-5"}]}, {"group": 1, "id": "cloze-C2", "kind": "cloze", "title": "A greener school", "lines": [], "text": "Our school (1) ___ a green week next month. Students (2) ___ to bring reusable bottles instead of plastic ones. Next year, new solar panels (3) ___ on the roof of the library. Look at those dark clouds! It (4) ___ rain this afternoon, so take an umbrella. Many plastic bags (5) ___ in our city every day, and the government wants to stop this.", "items": [{"type": "mc", "q": "(1)", "options": ["will organise", "is going to organise", "organises", "organised"], "answer": 1, "expl": "Kế hoạch đã định trước (next month) → be going to.", "id": "cloze-C2-1"}, {"type": "mc", "q": "(2)", "options": ["are asked", "ask", "are asking", "asked"], "answer": 0, "expl": "ask sb to do sth → bị động hiện tại: are asked to bring.", "id": "cloze-C2-2"}, {"type": "mc", "q": "(3)", "options": ["will install", "will be installed", "are installing", "installed"], "answer": 1, "expl": "Next year → bị động tương lai: will be + V3.", "id": "cloze-C2-3"}, {"type": "mc", "q": "(4)", "options": ["is going to", "will be", "goes to", "is"], "answer": 0, "expl": "Dự đoán có dấu hiệu nhìn thấy (dark clouds) → be going to.", "id": "cloze-C2-4"}, {"type": "mc", "q": "(5)", "options": ["use", "are used", "are using", "have used"], "answer": 1, "expl": "every day → bị động hiện tại đơn: are used.", "id": "cloze-C2-5"}]}, {"group": 1, "id": "cloze-C3", "kind": "cloze", "title": "Our class music contest", "lines": [], "text": "Last summer, our class (1) ___ a music contest. We wanted (2) ___ a song about the environment, so we practised every afternoon. The lead singer was nervous, (3) ___ she sang beautifully. The judges asked us (4) ___ the song again, and the audience cheered. Our teacher let us (5) ___ the prize money to buy new instruments.", "items": [{"type": "mc", "q": "(1)", "options": ["organised", "organise", "organising", "is organising"], "answer": 0, "expl": "Last summer → quá khứ đơn: organised.", "id": "cloze-C3-1"}, {"type": "mc", "q": "(2)", "options": ["to write", "write", "writing", "writes"], "answer": 0, "expl": "want + to V.", "id": "cloze-C3-2"}, {"type": "mc", "q": "(3)", "options": ["but", "so", "or", "and"], "answer": 0, "expl": "Hai ý đối lập (nervous / sang beautifully) → but.", "id": "cloze-C3-3"}, {"type": "mc", "q": "(4)", "options": ["to sing", "sing", "singing", "sang"], "answer": 0, "expl": "ask sb + to V.", "id": "cloze-C3-4"}, {"type": "mc", "q": "(5)", "options": ["use", "to use", "using", "used"], "answer": 0, "expl": "let + tân ngữ + động từ nguyên mẫu (không 'to').", "id": "cloze-C3-5"}]}, {"group": 1, "id": "cloze-C4", "kind": "cloze", "title": "A storm at the community centre", "lines": [], "text": "Last Saturday, Tam (1) ___ at the community centre when a storm started. While the volunteers (2) ___ food for the families, the power went out. Luckily, the staff (3) ___ a torch and lit the room. Tam (4) ___ the boxes of clothes while the children were playing outside. Many people (5) ___ money to the centre the following week.", "items": [{"type": "mc", "q": "(1)", "options": ["was working", "worked", "works", "is working"], "answer": 0, "expl": "Hành động đang diễn ra thì bị xen vào (when + quá khứ đơn) → quá khứ tiếp diễn.", "id": "cloze-C4-1"}, {"type": "mc", "q": "(2)", "options": ["were preparing", "prepared", "prepare", "are preparing"], "answer": 0, "expl": "while + quá khứ tiếp diễn.", "id": "cloze-C4-2"}, {"type": "mc", "q": "(3)", "options": ["found", "were finding", "find", "finds"], "answer": 0, "expl": "Hành động xảy ra và kết thúc trong quá khứ → quá khứ đơn.", "id": "cloze-C4-3"}, {"type": "mc", "q": "(4)", "options": ["was sorting", "sorted", "sort", "sorts"], "answer": 0, "expl": "while the children were playing (đang diễn ra) → quá khứ tiếp diễn.", "id": "cloze-C4-4"}, {"type": "mc", "q": "(5)", "options": ["donate", "donated", "were donating", "donating"], "answer": 1, "expl": "the following week → quá khứ đơn: donated.", "id": "cloze-C4-5"}]}, {"group": 1, "id": "cloze-C5", "kind": "cloze", "title": "Technology in our school", "lines": [], "text": "Smartphones have changed our lives a lot. Scientists (1) ___ many new apps since 2010, and students now use them to learn English. Many families (2) ___ smart speakers at home, but some parents worry about screen time. Have you ever (3) ___ an educational robot in class? Our school has just (4) ___ three robots for the science lab. I enjoy (5) ___ experiments with them after school.", "items": [{"type": "mc", "q": "(1)", "options": ["have developed", "developed", "develop", "are developing"], "answer": 0, "expl": "since 2010 → hiện tại hoàn thành: have developed.", "id": "cloze-C5-1"}, {"type": "mc", "q": "(2)", "options": ["bought", "have bought", "buy", "are buying"], "answer": 1, "expl": "Hiện tại hoàn thành (kết quả còn ở hiện tại): have bought.", "id": "cloze-C5-2"}, {"type": "mc", "q": "(3)", "options": ["seen", "saw", "see", "seeing"], "answer": 0, "expl": "Have you ever + V3 → seen.", "id": "cloze-C5-3"}, {"type": "mc", "q": "(4)", "options": ["bought", "buy", "buying", "buys"], "answer": 0, "expl": "has just + V3 → bought.", "id": "cloze-C5-4"}, {"type": "mc", "q": "(5)", "options": ["doing", "to do", "do", "done"], "answer": 0, "expl": "enjoy + V-ing.", "id": "cloze-C5-5"}]}], "read": [{"group": 1, "id": "read-R1", "kind": "read", "title": "Why children should help at home", "lines": [], "text": "Many parents believe that children should only study. However, doing household chores can bring many benefits. Children who help at home learn practical skills, such as cooking and cleaning, which they will need when they live on their own. Chores also teach them to be responsible, because they must finish their tasks even when they are tired. Finally, working together on chores can bring the family closer, since everyone feels like part of a team.", "items": [{"type": "mc", "q": "What do many parents believe?", "options": ["Chores are fun.", "Children should only study.", "Children should help more.", "Chores are expensive."], "answer": 1, "expl": "'Many parents believe that children should only study.'", "id": "read-R1-1"}, {"type": "mc", "q": "What practical skills are mentioned?", "options": ["cooking and cleaning", "driving and swimming", "painting and singing", "reading and writing"], "answer": 0, "expl": "'such as cooking and cleaning.'", "id": "read-R1-2"}, {"type": "mc", "q": "According to the text, what do chores teach children?", "options": ["to be responsible", "to be rich", "to travel", "to be famous"], "answer": 0, "expl": "'Chores also teach them to be responsible.'", "id": "read-R1-3"}, {"type": "mc", "q": "How can chores affect family relationships?", "options": ["They bring the family closer.", "They make families sad.", "They have no effect.", "They make families argue."], "answer": 0, "expl": "'can bring the family closer.'", "id": "read-R1-4"}, {"type": "mc", "q": "What is the main idea of the passage?", "options": ["Parents should hire helpers.", "Household chores have many benefits for children.", "Children should not study.", "Cooking is the most important skill."], "answer": 1, "expl": "Cả bài nói về lợi ích của việc làm việc nhà với trẻ em.", "id": "read-R1-5"}]}, {"group": 1, "id": "read-R2", "kind": "read", "title": "Simple ways to live green", "lines": [], "text": "Living green is easier than many people think. One simple step is to switch off appliances when you are not using them, because this saves electricity and lowers your carbon footprint. Another step is to bring a cloth bag when you go shopping. Plastic bags can take hundreds of years to break down, so reducing them protects rivers and oceans. Finally, choosing organic food is healthier, since it is grown without harmful chemicals.", "items": [{"type": "mc", "q": "What does switching off appliances save?", "options": ["water", "electricity", "money only", "paper"], "answer": 1, "expl": "'this saves electricity.'", "id": "read-R2-1"}, {"type": "mc", "q": "What should people bring when they go shopping?", "options": ["plastic bags", "cloth bags", "a car", "a box"], "answer": 1, "expl": "'bring a cloth bag when you go shopping.'", "id": "read-R2-2"}, {"type": "mc", "q": "Why are plastic bags harmful?", "options": ["They are too expensive.", "They take hundreds of years to break down.", "They are too light.", "They are made of paper."], "answer": 1, "expl": "'can take hundreds of years to break down.'", "id": "read-R2-3"}, {"type": "mc", "q": "Why is organic food healthier?", "options": ["It is cheap.", "It is sold in supermarkets.", "It is grown without harmful chemicals.", "It is green in colour."], "answer": 2, "expl": "'it is grown without harmful chemicals.'", "id": "read-R2-4"}, {"type": "mc", "q": "What is the passage mainly about?", "options": ["how to cook healthy food", "how to live a greener lifestyle", "why people shop too much", "how factories work"], "answer": 1, "expl": "Bài viết đưa ra các cách sống xanh hơn.", "id": "read-R2-5"}]}, {"group": 1, "id": "read-R3", "kind": "read", "title": "A TV singing competition", "lines": [], "text": "Star Voice is a popular singing competition on television. Every season, thousands of young singers send in videos, and the producers choose about fifty of them to perform live. In each round, the singers receive comments from three judges. Viewers at home can vote for their favourite singer by text message. The singer with the most votes on the final night becomes the winner and receives a recording contract.", "items": [{"type": "mc", "q": "What is Star Voice?", "options": ["a cooking show", "a singing competition on TV", "a sports show", "a film"], "answer": 1, "expl": "'a popular singing competition on television.'", "id": "read-R3-1"}, {"type": "mc", "q": "How are the singers first chosen?", "options": ["Judges travel to schools.", "Singers send in videos.", "Viewers write letters.", "Singers audition in the street."], "answer": 1, "expl": "'thousands of young singers send in videos.'", "id": "read-R3-2"}, {"type": "mc", "q": "Who gives comments to the singers?", "options": ["viewers", "the producers", "three judges", "the host"], "answer": 2, "expl": "'the singers receive comments from three judges.'", "id": "read-R3-3"}, {"type": "mc", "q": "How do viewers vote?", "options": ["by text message", "by letter", "in person", "by phone call"], "answer": 0, "expl": "'vote for their favourite singer by text message.'", "id": "read-R3-4"}, {"type": "mc", "q": "What does the winner receive?", "options": ["a car", "a recording contract", "a school scholarship", "a trip abroad"], "answer": 1, "expl": "'receives a recording contract.'", "id": "read-R3-5"}]}, {"group": 1, "id": "read-R4", "kind": "read", "title": "A school volunteer club", "lines": [], "text": "Our school's Volunteer Club was set up fifteen years ago, shortly after the school opened. Since then, students have taken part in many activities. Members raise money by selling handmade items, and they use the money to support a local centre for elderly people. They also help cook free meals for poor families at weekends. Students who join the club gain work experience and learn how to care for others. Anyone can join, regardless of their grades.", "items": [{"type": "mc", "q": "How long ago was the club set up?", "options": ["five years", "ten years", "fifteen years", "twenty years"], "answer": 2, "expl": "'set up fifteen years ago.'", "id": "read-R4-1"}, {"type": "mc", "q": "How does the club raise money?", "options": ["by asking the government", "by selling handmade items", "by holding concerts", "by collecting old books"], "answer": 1, "expl": "'by selling handmade items.'", "id": "read-R4-2"}, {"type": "mc", "q": "Who benefits from the money?", "options": ["a local centre for elderly people", "a sports team", "the school library", "only the club members"], "answer": 0, "expl": "'support a local centre for elderly people.'", "id": "read-R4-3"}, {"type": "mc", "q": "What do members do at weekends?", "options": ["cook free meals for poor families", "play football", "clean the streets", "sell tickets"], "answer": 0, "expl": "'help cook free meals for poor families at weekends.'", "id": "read-R4-4"}, {"type": "mc", "q": "Who can join the club?", "options": ["only top students", "only teachers", "anyone, regardless of grades", "only grade-ten students"], "answer": 2, "expl": "'Anyone can join, regardless of their grades.'", "id": "read-R4-5"}]}, {"group": 1, "id": "read-R5", "kind": "read", "title": "Artificial intelligence in daily life", "lines": [], "text": "Artificial intelligence, or AI, has developed rapidly over the last few decades. In the 1960s, computers could only solve simple maths problems. Today, AI can recognise faces, translate languages, and help doctors find diseases earlier. Many students now use AI tools to practise English. However, experts warn that AI tools can make mistakes, so people should check the information carefully before they trust it.", "items": [{"type": "mc", "q": "What could early computers do?", "options": ["translate languages", "recognise faces", "solve simple maths problems", "help doctors"], "answer": 2, "expl": "'could only solve simple maths problems.'", "id": "read-R5-1"}, {"type": "mc", "q": "What can AI do today?", "options": ["replace all teachers", "recognise faces and translate languages", "cook dinner", "fly planes"], "answer": 1, "expl": "'can recognise faces, translate languages.'", "id": "read-R5-2"}, {"type": "mc", "q": "How do many students use AI?", "options": ["to play games", "to practise English", "to write letters to family", "to buy clothes"], "answer": 1, "expl": "'use AI tools to practise English.'", "id": "read-R5-3"}, {"type": "mc", "q": "What do experts warn about?", "options": ["AI is too cheap.", "AI tools can make mistakes.", "AI is too slow.", "AI is not useful at school."], "answer": 1, "expl": "'AI tools can make mistakes.'", "id": "read-R5-4"}, {"type": "mc", "q": "What should people do before they trust AI?", "options": ["delete it", "check the information carefully", "share it online", "buy a new device"], "answer": 1, "expl": "'check the information carefully before they trust it.'", "id": "read-R5-5"}]}], "wd": [{"type": "wd", "expl": "be going to + V (kế hoạch đã định).", "pieces": ["Our class", "is going to", "plant", "trees", "by the river", "next month", "."], "id": "wd-1"}, {"type": "wd", "expl": "Bị động hiện tại đơn: are + V3.", "pieces": ["Many plastic bags", "are", "used", "every day", "in our city", "."], "id": "wd-2"}, {"type": "wd", "expl": "Bị động quá khứ đơn: was + V3.", "pieces": ["The concert", "was", "cancelled", "because of", "the heavy rain", "."], "id": "wd-3"}, {"type": "wd", "expl": "while + quá khứ tiếp diễn, quá khứ đơn.", "pieces": ["While", "we", "were walking", "to school", ",", "it", "started", "to rain", "."], "id": "wd-4"}, {"type": "wd", "expl": "want + to V.", "pieces": ["My brother", "wants", "to learn", "the guitar", "."], "id": "wd-5"}, {"type": "wd", "expl": "let + tân ngữ + động từ nguyên mẫu.", "pieces": ["The students", "let", "me", "choose", "the", "song", "."], "id": "wd-6"}, {"type": "wd", "expl": "Hiện tại hoàn thành: have + V3.", "pieces": ["Scientists", "have", "developed", "a new robot", "for the hospital", "."], "id": "wd-7"}], "ch": [{"type": "mc", "expl": "decide + to V.", "q": "We / decide / join / the music club.", "options": ["We decided joining the music club.", "We decided to join the music club.", "We decided join the music club.", "We decided to joining the music club."], "answer": 1, "id": "ch-1"}, {"type": "mc", "expl": "be good at + V-ing.", "q": "My sister / be / good / at / draw / pictures.", "options": ["My sister is good at draw pictures.", "My sister is good at drawing pictures.", "My sister good at drawing pictures is.", "My sister is good in drawing pictures."], "answer": 1, "id": "ch-2"}, {"type": "mc", "expl": "Quá khứ tiếp diễn (was doing) + when + quá khứ đơn (went out).", "q": "Last night / I / do / my homework / when / the power / go out.", "options": ["Last night, I did my homework when the power was going out.", "Last night, I was doing my homework when the power went out.", "Last night, I was do my homework when the power went out.", "Last night, I doing my homework when the power went out."], "answer": 1, "id": "ch-3"}, {"type": "mc", "expl": "Tương lai bị động: will be + V3.", "q": "The new park / will / build / next year.", "options": ["The new park will build next year.", "The new park will be built next year.", "The new park will being built next year.", "The new park built will next year."], "answer": 1, "id": "ch-4"}, {"type": "mc", "expl": "be going to + V nguyên mẫu.", "q": "Mr Hung / be going to / retire / next summer.", "options": ["Mr Hung is going to retire next summer.", "Mr Hung going to retiring next summer.", "Mr Hung is go to retire next summer.", "Mr Hung will going to retire next summer."], "answer": 0, "id": "ch-5"}, {"type": "mc", "expl": "ask + tân ngữ + to V.", "q": "The children / ask / us / help / clean / the beach.", "options": ["The children asked us helping clean the beach.", "The children asked us to help clean the beach.", "The children asked us help to clean the beach.", "The children asked to us help clean the beach."], "answer": 1, "id": "ch-6"}, {"type": "mc", "expl": "let + tân ngữ + động từ nguyên mẫu.", "q": "She / let / me / use / her / bike.", "options": ["She let me to use her bike.", "She let me use her bike.", "She lets me using her bike.", "She let me using her bike."], "answer": 1, "id": "ch-7"}, {"type": "mc", "expl": "Quá khứ bị động: were + V3.", "q": "Many houses / destroy / by the flood / last year.", "options": ["Many houses were destroyed by the flood last year.", "Many houses destroyed the flood last year.", "Many houses were destroy by the flood last year.", "Many houses have been destroying by the flood last year."], "answer": 0, "id": "ch-8"}, {"type": "mc", "expl": "have/has never + V3.", "q": "She / never / visit / Japan.", "options": ["She has never visited Japan.", "She has never visit Japan.", "She has never visiting Japan.", "She never has visited Japan."], "answer": 0, "id": "ch-9"}], "rw": [{"type": "rw", "expl": "Quá khứ đơn → bị động: were + V3; giữ 'by' để nêu người làm.", "orig": "The volunteers planted fifty trees in the park last week.", "prompt": "Fifty trees", "answers": ["Fifty trees were planted in the park by the volunteers last week."], "id": "rw-1"}, {"type": "rw", "expl": "will → will be + V3.", "orig": "People will hold a clean-up event next Saturday.", "prompt": "A clean-up event", "answers": ["A clean-up event will be held next Saturday."], "id": "rw-2"}, {"type": "rw", "expl": "Đưa when-clause lên đầu câu; giữ nguyên quá khứ đơn và quá khứ tiếp diễn.", "orig": "Ha was playing the guitar when the phone rang.", "prompt": "When the phone rang,", "answers": ["When the phone rang, Ha was playing the guitar."], "id": "rw-3"}, {"type": "rw", "expl": "Hiện tại đơn bị động: is/are + V3.", "orig": "My mother cooks dinner every evening.", "prompt": "Dinner", "answers": ["Dinner is cooked by my mother every evening."], "id": "rw-4"}, {"type": "rw", "expl": "Would you like + to V = lời mời (thay cho Let's + V).", "orig": "Let's join the charity run on Sunday.", "prompt": "Would you like", "answers": ["Would you like to join the charity run on Sunday?"], "id": "rw-5"}, {"type": "rw", "expl": "might + be + V3.", "orig": "The storm might cancel the concert.", "prompt": "The concert", "answers": ["The concert might be cancelled by the storm."], "id": "rw-6"}, {"type": "rw", "expl": "be going to + be + V3.", "orig": "Our class is going to organise a book drive next month.", "prompt": "A book drive", "answers": ["A book drive is going to be organised by our class next month."], "id": "rw-7"}, {"type": "rw", "expl": "when / while: while + quá khứ tiếp diễn, quá khứ đơn.", "orig": "I was walking home when I saw a fire.", "prompt": "While I", "answers": ["While I was walking home, I saw a fire."], "id": "rw-8"}, {"type": "rw", "expl": "so (kết quả) → because (nguyên nhân); đổi vị trí hai vế.", "orig": "We were late, so we missed the first song.", "prompt": "Because", "answers": ["Because we were late, we missed the first song."], "id": "rw-9"}, {"type": "rw", "expl": "ask + to V → bị động: were asked to V.", "orig": "The teacher asked the students to write a song.", "prompt": "The students were asked", "answers": ["The students were asked to write a song by the teacher."], "id": "rw-10"}, {"type": "rw", "expl": "not … since + mốc thời gian (hiện tại hoàn thành).", "orig": "The last time I saw my cousin was in 2019.", "prompt": "I have not seen", "answers": ["I have not seen my cousin since 2019."], "id": "rw-11"}], "err": [{"type": "mc", "q": "Chọn từ/cụm từ cần sửa: My sister likes to watching cartoons after school every day.", "options": ["likes", "to watching", "after school", "every day"], "answer": 1, "expl": "like + to V hoặc V-ing: likes to watch / likes watching. (Unit 3, 5)", "id": "err-1"}, {"type": "mc", "q": "Chọn từ/cụm từ cần sửa: Last night, we were watch a documentary about recycling when the power went out.", "options": ["Last night", "were watch", "about recycling", "went out"], "answer": 1, "expl": "Quá khứ tiếp diễn: were watching. (Unit 4)", "id": "err-2"}, {"type": "mc", "q": "Chọn từ/cụm từ cần sửa: Each of the students have their own water bottle at school.", "options": ["Each of", "have", "their own", "at school"], "answer": 1, "expl": "Each of + danh từ số nhiều → động từ số ít: has. (Unit 1)", "id": "err-3"}], "ord": [{"type": "ord", "title": "a clean-up plan", "pieces": ["Mai: Hi Nam, are you free this Saturday?", "Nam: Yes, I am. What's the plan?", "Mai: Our class is going to clean up the beach at seven.", "Nam: That sounds great! Should I bring gloves?", "Mai: Yes, and wear comfortable shoes.", "Nam: Okay, see you there!"], "expl": "Hỏi về kế hoạch → nêu kế hoạch (be going to) → hỏi và trả lời về việc chuẩn bị. (Unit 2)", "id": "ord-1"}, {"type": "ord", "title": "a music show", "pieces": ["Tom: Did you watch the music show last night?", "Lily: Yes, I did. The singers were amazing.", "Tom: Which performance did you like best?", "Lily: The guitar player, because he wrote his own song.", "Tom: Really? I would love to hear it.", "Lily: I'll send you the link."], "expl": "Hỏi đã xem chưa → nhận xét → hỏi về màn trình diễn → trả lời → bày tỏ mong muốn → đáp lại. (Unit 3)", "id": "ord-2"}]}, "test": [["listen-tf", 1], ["listen-mc", 1], ["pron", 2], ["gram", 8], ["cloze", 1], ["read", 1], ["wd", 2], ["ch", 3], ["rw", 5]], "writing": "", "mirror": {"A": [{"g": "listen-L1"}, {"g": "listen-L2"}, {"i": "pron-1"}, {"i": "pron-5"}, {"i": "gram-1"}, {"i": "gram-2"}, {"i": "gram-9"}, {"i": "gram-17"}, {"i": "gram-24"}, {"i": "gram-31"}, {"i": "gram-40"}, {"i": "gram-46"}, {"g": "cloze-C1"}, {"g": "read-R1"}, {"i": "wd-1"}, {"i": "wd-2"}, {"i": "ch-1"}, {"i": "ch-2"}, {"i": "ch-3"}, {"i": "rw-1"}, {"i": "rw-2"}, {"i": "rw-3"}, {"i": "rw-4"}, {"i": "rw-5"}], "B": [{"g": "listen-L7"}, {"g": "listen-L8"}, {"i": "pron-3"}, {"i": "pron-9"}, {"i": "gram-5"}, {"i": "gram-6"}, {"i": "gram-16"}, {"i": "gram-20"}, {"i": "gram-33"}, {"i": "gram-38"}, {"i": "gram-43"}, {"i": "gram-47"}, {"g": "cloze-C4"}, {"g": "read-R4"}, {"i": "wd-3"}, {"i": "wd-5"}, {"i": "ch-4"}, {"i": "ch-5"}, {"i": "ch-6"}, {"i": "rw-6"}, {"i": "rw-7"}, {"i": "rw-8"}, {"i": "rw-9"}, {"i": "rw-10"}]}, "paper": [{"sec": "I. LISTENING (2,5 điểm)", "color": "var(--listen)", "parts": [{"t": "Part 1. Nghe đoạn hội thoại và chọn True (T) hoặc False (F) cho mỗi câu. (1,25 điểm)", "g": "listen-L5"}, {"t": "Part 2. Nghe và chọn đáp án A, B, C hoặc D. (1,25 điểm)", "g": "listen-L4"}]}, {"sec": "II. READING (2,5 điểm)", "color": "var(--read)", "parts": [{"t": "Part 1. Chọn đáp án đúng điền vào mỗi chỗ trống. (1,25 điểm)", "g": "cloze-C3"}, {"t": "Part 2. Đọc đoạn văn và chọn đáp án đúng. (1,25 điểm)", "g": "read-R2"}]}, {"sec": "III. WRITING (2,5 điểm)", "color": "var(--write)", "parts": [{"t": "Part 1. Chọn từ hoặc cụm từ cần sửa. (0,25 điểm)", "i": ["err-1"]}, {"t": "Part 2. Sắp xếp các câu thành một đoạn hội thoại hợp lý. (0,5 điểm)", "i": ["ord-1", "ord-2"]}, {"t": "Part 3. Viết lại câu, dùng từ đã cho, không đổi từ đó, dùng từ 2 đến 5 từ. (0,75 điểm)", "i": ["rw-1", "rw-8", "rw-11"]}, {"t": "Part 4. Viết một đoạn văn khoảng 100–120 từ. (1,0 điểm)", "essay": true}]}], "speakIntro": "Giới thiệu bản thân (tối đa 2 phút): tên, tuổi, lớp, sở thích, môn học yêu thích, thầy cô hoặc trường lớp.", "speakTopics": [{"title": "Việc nhà", "unit": "Unit 1 · Family life", "task": "Nói về việc học sinh nên hoặc không nên làm việc nhà.", "cues": ["phát triển kĩ năng sống", "học cách chịu trách nhiệm", "cần thời gian học bài", "có thể làm vỡ hoặc hỏng đồ"], "questions": ["Do you often help your parents with the housework?", "What benefits can you get from sharing housework?", "How can parents help their children do well at school?"]}, {"title": "Môi trường", "unit": "Unit 2 · Humans and the environment", "task": "Nói về những việc học sinh nên làm để môi trường tốt hơn.", "cues": ["giảm lượng điện dùng trong nhà", "dùng thực phẩm hữu cơ", "tránh các sản phẩm làm từ nhựa"], "questions": ["Do you adopt a green lifestyle?", "What can you do to reduce your carbon footprint?", "How bad is the environment in your area?"]}, {"title": "Cuộc thi hát", "unit": "Unit 3 · Music", "task": "Nói về một cuộc thi hát bạn biết hoặc đã tham gia.", "cues": ["tên cuộc thi", "ai chấm điểm", "có bao nhiêu thí sinh", "thí sinh phải làm gì", "làm sao để thắng", "giải thưởng", "cảm xúc của bạn"], "questions": ["Do you want to take part in a music competition?", "What kind of music is popular with people your age?", "How important is music in our lives?"]}, {"title": "Tình nguyện", "unit": "Unit 4 · For a better community", "task": "Nói về lợi ích của hoạt động tình nguyện.", "cues": ["gặp những bạn có cùng sở thích", "rèn kĩ năng sống và quản lí thời gian", "trân trọng những điều tốt đẹp", "tìm thấy ý nghĩa trong cuộc sống", "tự tin hơn"], "questions": ["Have you ever donated money or items to charity?", "Why is it important to help other people in your community?", "Who usually organises community service activities?"]}, {"title": "Phát minh", "unit": "Unit 5 · Inventions", "task": "Nói về một phát minh bạn đã học hoặc biết.", "cues": ["Nó là gì?", "Nó dùng để làm gì? Có ví dụ nào?", "Bạn đã dùng nó chưa? Khi nào, ở đâu?", "Nó quan trọng thế nào trong cuộc sống?", "Bạn có thích dùng nó không? Vì sao?"], "questions": ["Do you like using technology in your daily life?", "How can AI be used in schools?", "If you could invent a machine to help people, what would it be?"]}], "speakRubric": ["Nội dung: đủ ý chính, các ý thống nhất và có dẫn chứng phù hợp.", "Độ lưu loát và phát âm: nói liền mạch, ít ngập ngừng; phát âm rõ, dễ hiểu.", "Từ vựng và ngữ pháp: dùng từ đúng chủ đề, đa dạng cấu trúc câu.", "Giới thiệu bản thân: đầy đủ thông tin, trình bày không quá 2 phút."]};
+const AUDIO = {};
+</script>
+<script>
+"use strict";
+/* ---------- tiện ích ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LET = "ABCD";
+const KEY = "etq-" + DATA.grade;
+const HASH = new URLSearchParams(location.hash.slice(1).replace(/&/g, "&"));
+const SHOT = location.hash.length > 1;
+if (SHOT) document.documentElement.classList.add("nofx");
+
+/* ---------- lưu tiến độ trong trình duyệt ---------- */
+let S = { code: "", res: {}, tests: [] };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save() { if (DEMO) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let DEMO = false;
+
+/* ---------- dữ liệu: gom câu theo phần ---------- */
+const ITEMS = {}; const GROUPS = {}; const PART_ITEMS = {};
+for (const [part, list] of Object.entries(DATA.parts)) {
+  PART_ITEMS[part] = [];
+  for (const x of list) {
+    if (x.group) { GROUPS[x.id] = Object.assign(x, { part }); x.items.forEach(it => { it.part = part; it.gid = x.id; ITEMS[it.id] = it; PART_ITEMS[part].push(it); }); }
+    else { x.part = part; ITEMS[x.id] = x; PART_ITEMS[part].push(x); }
+  }
+}
+const STATIONS = [
+  { key: "nghe", name: "Nghe", color: "var(--listen)", parts: ["listen"], icon: "listen" },
+  { key: "ngon", name: "Ngôn ngữ", color: "var(--lang)", parts: ["pron", "gram"], icon: "lang" },
+  { key: "doc", name: "Đọc", color: "var(--read)", parts: ["cloze", "read"], icon: "read" },
+  { key: "viet", name: "Viết", color: "var(--write)", parts: ["err", "ord", "wd", "ch", "rw"], icon: "write" },
+];
+const PART_INFO = {
+  err: ["✏️", "Tìm lỗi sai", "Chọn từ hoặc cụm từ cần sửa trong câu"],
+  listen: ["🎧", "Bài nghe", "Nghe đoạn băng, chọn Đúng/Sai hoặc A, B, C, D"],
+  pron: ["🔤", "Phát âm", "Chọn từ có phần gạch chân phát âm khác"],
+  gram: ["🧩", "Từ vựng – ngữ pháp", "Chọn đáp án đúng điền vào câu"],
+  cloze: ["📄", "Đọc điền từ", "Chọn từ điền vào đoạn văn"],
+  read: ["📖", "Đọc hiểu", "Đọc đoạn văn, trả lời câu hỏi"],
+  ord: ["💬", "Sắp xếp hội thoại", "Chạm các câu theo đúng thứ tự"],
+  wd: ["🧱", "Sắp xếp từ thành câu", "Chạm các cụm từ theo đúng thứ tự"],
+  ch: ["✅", "Chọn câu đúng từ gợi ý", "Chọn câu viết đúng từ các từ cho sẵn"],
+  rw: ["✍️", "Viết lại câu", "Viết câu mới cùng nghĩa với câu đã cho"],
+  cb: ["🔗", "Nối câu", "Nối hai câu thành một câu, dùng từ trong ngoặc"],
+};
+const SEC_OF = { err: "Viết", listen: "Nghe", pron: "Ngôn ngữ", gram: "Ngôn ngữ", sign: "Ngôn ngữ", cloze: "Đọc", read: "Đọc", ord: "Viết", wd: "Viết", ch: "Viết", rw: "Viết", cb: "Viết" };
+
+/* ---------- hình vẽ SVG ---------- */
+const ICONS = {
+  listen: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0ea5e9" opacity=".25"/><path d="M14 36v-4a18 18 0 0 1 36 0v4" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><rect x="10" y="34" width="11" height="17" rx="5" fill="#fff"/><rect x="43" y="34" width="11" height="17" rx="5" fill="#fff"/></svg>',
+  lang: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f59e0b" opacity=".25"/><path d="M12 14h34a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H28l-10 8v-8h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fff"/><text x="29" y="37" text-anchor="middle" font-size="17" font-weight="900" fill="#f59e0b" font-family="Arial">Aa</text></svg>',
+  sign: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ef4444" opacity=".22"/><rect x="29" y="30" width="6" height="26" rx="2" fill="#cbd5e1"/><circle cx="32" cy="24" r="15" fill="#fff" stroke="#ef4444" stroke-width="5"/><path d="M22 34l20-20" stroke="#ef4444" stroke-width="5"/></svg>',
+  read: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#22c55e" opacity=".22"/><path d="M8 18c9-3 17-2 24 3v29c-7-5-15-6-24-3z" fill="#fff"/><path d="M56 18c-9-3-17-2-24 3v29c7-5 15-6 24-3z" fill="#dcfce7"/><path d="M14 26h12M14 32h12M38 26h12M38 32h12" stroke="#22c55e" stroke-width="2.5"/></svg>',
+  write: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#a78bfa" opacity=".25"/><rect x="12" y="12" width="30" height="40" rx="4" fill="#fff"/><path d="M18 22h18M18 29h18M18 36h10" stroke="#a78bfa" stroke-width="3"/><path d="M50 18l6 6-18 18-8 2 2-8z" fill="#fde047" stroke="#1d2240" stroke-width="2"/></svg>',
+};
+function mascot(mood) {
+  const eye = mood === "sad" ? '<path d="M27 38q5-4 10 0M51 38q5-4 10 0" stroke="#1d2240" stroke-width="3" fill="none"/>'
+    : '<circle cx="32" cy="38" r="7" fill="#fff"/><circle cx="56" cy="38" r="7" fill="#fff"/><circle cx="33" cy="39" r="3.5" fill="#1d2240"/><circle cx="57" cy="39" r="3.5" fill="#1d2240"/>';
+  return `<svg class="mascot" viewBox="0 0 88 88" aria-hidden="true"><ellipse cx="44" cy="82" rx="22" ry="4" fill="rgba(0,0,0,.25)"/>
+  <path d="M20 22l8 10M68 22l-8 10" stroke="url(#gA)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="44" cy="50" rx="28" ry="30" fill="url(#gA)"/><ellipse cx="44" cy="58" rx="17" ry="18" fill="#fff" opacity=".9"/>
+  <circle cx="32" cy="38" r="10" fill="#fff" opacity=".35"/><circle cx="56" cy="38" r="10" fill="#fff" opacity=".35"/>${eye}
+  <path d="M40 46l4 5 4-5z" fill="#f59e0b"/>
+  <path d="M30 58q4 3 8 0M44 64q4 3 8 0M38 70q4 3 8 0" stroke="url(#gA)" stroke-width="2" fill="none"/>
+  <rect x="26" y="10" width="36" height="7" rx="2" fill="#1d2240"/><path d="M44 4l22 8-22 8-22-8z" fill="#1d2240"/><path d="M62 12v12" stroke="#fde047" stroke-width="2"/><circle cx="62" cy="25" r="2.5" fill="#fde047"/></svg>`;
+}
+function ring(p, label) {
+  const r = 34, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="rgba(255,255,255,.15)" stroke-width="9" fill="none"/>
+  <circle cx="42" cy="42" r="${r}" stroke="url(#gA)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 42 42)"/>
+  <text x="42" y="47" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial">${label}</text></svg>`;
+}
+
+/* ---------- âm thanh, pháo giấy ---------- */
+let AC = null;
+function beep(ok) {
+  if (SHOT) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [880, 1320] : [220, 180];
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? "sine" : "triangle"; o.frequency.value = f;
+      const t = AC.currentTime + i * 0.11; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+const fx = $("#fx"), fctx = fx.getContext("2d"); let bits = [], fxOn = false;
+function confetti(n = 70) {
+  if (SHOT) return;
+  fx.width = innerWidth; fx.height = innerHeight;
+  const cols = ["#22c55e", "#fde047", "#38bdf8", "#f472b6", "#a78bfa", "#fb923c"];
+  for (let i = 0; i < n; i++) bits.push({ x: innerWidth / 2, y: innerHeight * 0.35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3, c: cols[i % 6], r: Math.random() * 6 + 4, a: Math.random() * 6, life: 70 });
+  if (!fxOn) { fxOn = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  fctx.clearRect(0, 0, fx.width, fx.height);
+  bits = bits.filter(b => b.life-- > 0);
+  for (const b of bits) { b.vy += .35; b.x += b.vx; b.y += b.vy; b.a += .2; fctx.save(); fctx.translate(b.x, b.y); fctx.rotate(b.a); fctx.fillStyle = b.c; fctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2); fctx.restore(); }
+  if (bits.length) requestAnimationFrame(tick); else { fxOn = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2200); }
+
+/* ---------- chấm câu viết ---------- */
+const CONTR = { "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "can't": "cannot", "can not": "cannot", "won't": "will not", "shouldn't": "should not", "mustn't": "must not", "haven't": "have not", "hasn't": "has not", "i'm": "i am", "it's": "it is", "there's": "there is", "that's": "that is", "he's": "he is", "she's": "she is", "they're": "they are", "we're": "we are", "you're": "you are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "they'll": "they will", "he'll": "he will", "she'll": "she will", "i'd": "i would", "what's": "what is", "name's": "name is" };
+const US = { favorite: "favourite", color: "colour", colors: "colours", center: "centre", counselor: "counsellor", counselors: "counsellors", neighbor: "neighbour", neighbors: "neighbours", neighborhood: "neighbourhood", fertilizer: "fertiliser", practicing: "practising" };
+function norm(s) {
+  s = " " + String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"') + " ";
+  for (const [a, b] of Object.entries(CONTR)) s = s.split(" " + a + " ").join(" " + b + " ").split(" " + a + ",").join(" " + b + ",").split(" " + a + ".").join(" " + b + ".");
+  s = s.replace(/[.,;:!?"()\-–—]/g, " ").replace(/\s+/g, " ").trim();
+  return s.split(" ").map(w => US[w] || w).join(" ");
+}
+function tidy(s) { return String(s).replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim(); }
+function joinChunks(arr) { return tidy(arr.join(" ")); }
+function gradeText(item, typed) {
+  let full = typed.trim();
+  if (item.prompt) { const np = norm(item.prompt), nt = norm(full); if (!(nt === np || nt.startsWith(np + " "))) full = item.prompt + " " + full; }
+  const n = norm(full);
+  for (const a of item.answers) if (norm(a) === n) {
+    const exact = tidy(a).toLowerCase() === tidy(full).toLowerCase().replace(/^\s+/, "");
+    return { ok: true, warn: exact ? "" : "Đúng nội dung. Em soát lại dấu câu, viết hoa cho giống đáp án: " + a, full };
+  }
+  if (item.kw && item.kw.length) {
+    const okAll = item.kw.every(g => g.split("|").some(k => new RegExp("(^|\\s)" + norm(k).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(n)));
+    if (okAll && n.split(" ").length >= 1) return { ok: true, warn: "", full, kwOk: true };
+  }
+  return { ok: false, full };
+}
+
+/* ---------- trình phát bài nghe ---------- */
+function makePlayer(gid, mode) {
+  const g = GROUPS[gid]; const box = el("div", "player");
+  const maxPlays = mode === "test" ? 2 : 99;
+  const total = g.lines.length;
+  box.innerHTML = `<button class="pb" aria-label="Phát">▶</button><div class="pg"><div class="row" style="justify-content:space-between"><b>🎧 ${esc(g.title)}</b><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+    <div class="track"><i></i></div><div class="meta"><span class="tm">Chưa phát</span><span class="cnt">${mode === "test" ? "Lượt nghe: 0/2" : "🔁 Nghe lại thoải mái"}</span></div></div>
+    ${mode === "test" ? "" : '<button class="btn ghost small slow" title="Đọc chậm">🐢</button>'}`;
+  const pb = box.querySelector(".pb"), bar = box.querySelector(".track i"), tm = box.querySelector(".tm"), cnt = box.querySelector(".cnt");
+  const fmt = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+  const au = AUDIO && AUDIO[gid] ? new Audio("data:audio/mpeg;base64," + AUDIO[gid]) : null;
+  const synth = window.speechSynthesis || null;
+  const hasTTS = !!synth && typeof SpeechSynthesisUtterance !== "undefined";
+  let plays = 0, rate = 1; const tts = { on: false, paused: false, i: 0 };
+  const setPlaying = on => { box.classList.toggle("playing", on); pb.textContent = on ? (mode === "test" ? "🔊" : "⏸") : "▶"; };
+  const voiceFor = spk => {
+    const en = synth ? synth.getVoices().filter(v => /^en/i.test(v.lang)) : [];
+    if (!en.length) return null;
+    const us = en.filter(v => /US/i.test(v.lang)); const pool = us.length ? us : en;
+    return spk === "F" && pool.length > 1 ? pool[1] : pool[0];
+  };
+  function speakFrom(start) {
+    tts.on = true; tts.paused = false; tts.i = start; synth.cancel();
+    const next = () => {
+      if (!tts.on) return;
+      if (tts.i >= total) {
+        tts.on = false; bar.style.width = "100%"; tm.textContent = "Hết bài"; setPlaying(false);
+        if (plays >= maxPlays) pb.disabled = true; return;
+      }
+      const line = g.lines[tts.i];
+      const u = new SpeechSynthesisUtterance(line.text);
+      u.lang = "en-US"; u.rate = rate; const v = voiceFor(line.spk); if (v) u.voice = v;
+      u.onend = () => { if (!tts.on) return; tts.i++; bar.style.width = (tts.i / total * 100) + "%"; tm.textContent = "Câu " + Math.min(tts.i, total) + "/" + total; next(); };
+      u.onerror = () => { if (!tts.on) return; tts.on = false; setPlaying(false); toast("Máy chưa đọc được bài nghe. Em thử bấm lại nhé."); };
+      synth.speak(u);
+    };
+    next();
+  }
+  function filePlay() {
+    if (!au.paused) { if (mode === "test") return; au.pause(); return; }
+    if (au.currentTime < 0.3 || au.ended) {
+      if (plays >= maxPlays) { toast("Em đã nghe đủ 2 lần như khi thi."); return; }
+      plays++; au.currentTime = 0; if (mode === "test") cnt.textContent = "Lượt nghe: " + plays + "/2";
+    }
+    au.play().catch(() => toast("Máy chưa phát được âm thanh. Em bấm lại nhé."));
+  }
+  pb.onclick = () => {
+    if (au) { filePlay(); return; }
+    if (!hasTTS) { toast("Trình duyệt này chưa đọc được bài nghe. Em thử Chrome hoặc Edge nhé."); return; }
+    if (tts.on) {
+      if (mode === "test") return;
+      if (tts.paused) { synth.resume(); tts.paused = false; setPlaying(true); }
+      else { synth.pause(); tts.paused = true; setPlaying(false); }
+      return;
+    }
+    if (plays >= maxPlays) { toast("Em đã nghe đủ 2 lần như khi thi."); return; }
+    plays++; if (mode === "test") cnt.textContent = "Lượt nghe: " + plays + "/2";
+    setPlaying(true); bar.style.width = "0%"; tm.textContent = "Câu 0/" + total; speakFrom(0);
+  };
+  if (au) {
+    au.onplay = () => setPlaying(true);
+    au.onpause = () => setPlaying(false);
+    au.onended = () => { setPlaying(false); if (plays >= maxPlays) pb.disabled = true; };
+    au.ontimeupdate = () => { bar.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; tm.textContent = fmt(au.currentTime) + " / " + fmt(au.duration); };
+    if (mode !== "test") box.querySelector(".track").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; };
+  }
+  const sl = box.querySelector(".slow");
+  if (sl) sl.onclick = () => {
+    rate = rate === 1 ? 0.8 : 1; if (au) au.playbackRate = rate;
+    sl.style.background = rate === 1 ? "" : "var(--accent)"; toast(rate === 1 ? "Tốc độ thường" : "Đọc chậm 0,8×");
+  };
+  box.stop = () => { if (au) au.pause(); if (tts.on) { tts.on = false; if (synth) synth.cancel(); } setPlaying(false); };
+  return box;
+}
+function scriptBox(gid) {
+  const g = GROUPS[gid]; const d = el("div", "script");
+  d.innerHTML = g.lines.map(l => `<p>${l.name ? "<b>" + esc(l.name) + ":</b> " : ""}${esc(l.text)}</p>`).join("");
+  return d;
+}
+
+/* ---------- vẽ một câu hỏi ---------- */
+function underline(w) { return esc(w).replace(/\[(.+?)\]/g, "<u>$1</u>"); }
+function makeQ(item, num, mode, onDone) {
+  // mode: "one" = chấm ngay; "group"/"test" = chấm khi nộp
+  const q = el("div", "q"); q.dataset.id = item.id;
+  const head = num != null ? `<div class="qn">Câu ${num}</div>` : "";
+  let get = () => null, answered = () => false, show = () => {};
+  const fb = el("div", "fb");
+  const t = item.type;
+
+  if (t === "mc" || t === "pr" || t === "sign" || t === "tf") {
+    let opts;
+    if (t === "tf") opts = [{ text: "True (Đúng)", v: "T" }, { text: "False (Sai)", v: "F" }];
+    else { opts = item.options.map((o, i) => ({ text: o, v: i })); if (!item.keep) opts = shuffle(opts); }
+    const right = t === "tf" ? item.answer : item.answer;
+    let html = head;
+    if (t === "sign") html += `<div class="signbox"><div class="sign ${item.kind}"><span class="ico">${item.icon}</span>${item.lines.map(l => `<span class="ln">${esc(l)}</span>`).join("")}</div></div>`;
+    if (t === "pr") html += `<div class="qt">${esc(item.qtext || "Chọn từ có phần gạch chân phát âm khác các từ còn lại.")}</div>`;
+    else if (t === "tf") html += `<div class="qt">${esc(item.q)}</div>`;
+    else if (item.q && !/^\(\d\)$/.test(item.q)) html += `<div class="qt">${esc(item.q).replace(/___/g, "<b>_____</b>")}</div>`;
+    else if (item.q) html += `<div class="qt">Chỗ trống ${esc(item.q)}</div>`;
+    q.innerHTML = html;
+    const box = el("div", t === "tf" ? "tfrow" : "opts" + (opts.every(o => String(o.text).length < 26) ? " c2" : ""));
+    let sel = null;
+    opts.forEach((o, i) => {
+      const b = el("button", "opt" + (t === "pr" ? " pr" : ""), (t === "tf" ? "" : `<span class="L">${LET[i]}</span>`) + `<span>${t === "pr" ? underline(o.text) : esc(o.text)}</span>`);
+      b.onclick = () => { if (q.classList.contains("locked")) return; sel = o.v; box.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); if (mode === "one") onDone(finish()); };
+      b._v = o.v; box.appendChild(b);
+    });
+    q.appendChild(box);
+    get = () => sel; answered = () => sel !== null;
+    show = (ok) => {
+      q.classList.add("locked");
+      box.querySelectorAll(".opt").forEach(b => { if (b._v === right) b.classList.add("right"); else if (b._v === sel) b.classList.add("wrong"); });
+      const rt = t === "tf" ? (right === "T" ? "True" : "False") : (t === "pr" ? item.options[right].replace(/[\[\]]/g, "") : item.options[right]);
+      fb.innerHTML = (ok ? "✅ <b>Đúng rồi!</b> " : `❌ <b>Chưa đúng.</b> Đáp án: <span class="ans">${esc(rt)}</span>. `) + esc(item.expl || "");
+    };
+    var check = () => ({ ok: sel === right });
+  } else if (t === "op" || t === "rw" || t === "cb") {
+    let html = head;
+    if (t === "op") html += `<div class="qt">${esc(item.q)}</div>`;
+    else html += `<div class="orig">${esc(item.orig)}</div>`;
+    q.innerHTML = html;
+    const pr = el("div", "prompt"); if (item.prompt) pr.appendChild(el("span", "pre", "→ " + esc(item.prompt))); else pr.appendChild(el("span", "pre", "→"));
+    const inp = el("input", "txt"); inp.placeholder = item.prompt ? "viết tiếp…" : "viết câu trả lời…"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "sentences");
+    pr.appendChild(inp); q.appendChild(pr);
+    if (mode === "one") { const b = el("button", "btn small", "Kiểm tra"); b.style.marginTop = "10px"; b.onclick = () => { if (!inp.value.trim()) { toast("Em viết câu trả lời trước nhé."); return; } onDone(finish()); }; inp.onkeydown = e => { if (e.key === "Enter") b.click(); }; q.appendChild(b); q._btn = b; }
+    get = () => inp.value; answered = () => inp.value.trim().length > 0;
+    var check = () => answered() ? gradeText(item, inp.value) : { ok: false, full: "" };
+    show = (ok, r) => {
+      inp.readOnly = true; q.classList.add("locked"); if (q._btn) q._btn.remove();
+      const model = item.answers[0];
+      if (ok) fb.innerHTML = "✅ <b>Đúng rồi!</b> " + (r && r.warn ? esc(r.warn) + " " : (r && r.kwOk ? "Câu mẫu: <span class='ans'>" + esc(model) + "</span> " : "")) + esc(item.expl || "");
+      else {
+        fb.innerHTML = `❌ <b>Chưa khớp đáp án.</b> Câu đúng: <span class="ans">${esc(model)}</span>` + (item.answers.length > 1 ? `<br><span class="small">Cũng đúng: ${item.answers.slice(1).map(esc).join(" · ")}</span>` : "") + "<br>" + esc(item.expl || "");
+        if (mode === "one" && answered()) {
+          const sr = el("div", "selfrow"); const y = el("button", "btn small", "Em viết đúng ý, chỉ khác chữ ✓"); const n = el("button", "btn ghost small", "Em sai thật");
+          y.onclick = () => { sr.remove(); mark(item.id, true); fb.className = "fb on ok"; fb.insertAdjacentHTML("afterbegin", "✅ <b>Em tự chấm đúng.</b> "); beep(true); };
+          n.onclick = () => sr.remove(); sr.append(y, n); fb.appendChild(sr);
+        }
+      }
+    };
+  } else if (t === "ord" || t === "wd") {
+    q.innerHTML = head + `<div class="qt">${t === "ord" ? "Chạm lần lượt các câu theo đúng thứ tự hội thoại" + (item.title ? " – " + esc(item.title) : "") : "Chạm các cụm từ theo đúng thứ tự để thành câu"}</div>`;
+    const src = item.pieces.map((p, i) => ({ p, i }));
+    let order = shuffle(src); if (order.every((o, k) => o.i === k)) order = order.reverse();
+    const pool = el("div", "chips" + (t === "ord" ? " line" : "")), ans = el("div", "chips ans" + (t === "ord" ? " line" : ""));
+    ans.innerHTML = '<span class="muted small">Câu em ghép sẽ hiện ở đây…</span>';
+    const picked = [];
+    const label = p => { if (t !== "ord") return esc(p); const m = p.match(/^([^:]{1,24}):\s*(.*)$/); return m ? `<span class="sp">${esc(m[1])}:</span> ${esc(m[2])}` : esc(p); };
+    function redraw() {
+      ans.innerHTML = picked.length ? "" : '<span class="muted small">Câu em ghép sẽ hiện ở đây…</span>';
+      picked.forEach((o, k) => { const c = el("button", "chip", (t === "ord" ? (k + 1) + ". " : "") + label(o.p)); c.onclick = () => { if (q.classList.contains("locked")) return; picked.splice(k, 1); o.btn.classList.remove("used"); redraw(); }; ans.appendChild(c); });
+      if (mode === "one" && picked.length === src.length) onDone(finish());
+    }
+    order.forEach(o => { const c = el("button", "chip", label(o.p)); o.btn = c; c.onclick = () => { if (q.classList.contains("locked")) return; picked.push(o); c.classList.add("used"); redraw(); }; pool.appendChild(c); });
+    q.append(ans, el("div", "small muted", "Chạm vào câu đã chọn để bỏ ra."), pool);
+    get = () => picked.map(o => o.i); answered = () => picked.length === src.length;
+    var check = () => ({ ok: answered() && picked.every((o, k) => o.p === item.pieces[k]) });
+    show = ok => {
+      q.classList.add("locked");
+      const right = t === "ord" ? item.pieces.map(p => "• " + esc(p)).join("<br>") : esc(joinChunks(item.pieces));
+      fb.innerHTML = (ok ? "✅ <b>Đúng rồi!</b> " : "❌ <b>Chưa đúng thứ tự.</b> Đúng là:<br><span class='ans'>" + right + "</span><br>") + esc(item.expl || "");
+    };
+  }
+  q.appendChild(fb);
+  function finish() {
+    const r = check(); fb.className = "fb on " + (r.ok ? "ok" : "bad"); show(r.ok, r);
+    if (!r.ok) { q.classList.add("shake"); setTimeout(() => q.classList.remove("shake"), 400); }
+    return r;
+  }
+  q.api = { answered, finish, check };
+  return q;
+}
+function mark(id, ok) {
+  const r = S.res[id] || { c: 0, w: 0, last: 0 }; if (ok) r.c++; else r.w++; r.last = ok ? 1 : 0; S.res[id] = r; save();
+}
+
+/* ---------- thống kê ---------- */
+function stat(parts) {
+  const ids = parts.flatMap(p => (PART_ITEMS[p] || []).map(x => x.id));
+  const done = ids.filter(id => S.res[id] && S.res[id].last === 1).length;
+  return { total: ids.length, done, p: ids.length ? done / ids.length : 0 };
+}
+const stars = p => p >= .9 ? "⭐⭐⭐" : p >= .6 ? "⭐⭐☆" : p >= .3 ? "⭐☆☆" : "☆☆☆";
+const wrongIds = () => Object.keys(S.res).filter(id => S.res[id].last === 0 && ITEMS[id]);
+
+/* ---------- điều hướng ---------- */
+let current = null;
+function go(name, arg) {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  document.querySelectorAll(".player").forEach(p => p.stop && p.stop());
+  if (current === "test" && TEST && !TEST.done) clearInterval(TEST.timer);
+  if (current === "paper" && PAPER_STATE && !PAPER_STATE.done) clearInterval(PAPER_STATE.timer);
+  if (TICK) { clearInterval(TICK); TICK = null; }
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  current = name; const s = $("#s-" + name); s.classList.add("on"); scrollTo(0, 0);
+  ({ home: drawHome, station: drawStation, practice: drawPractice, test: drawTest, result: drawResult, notes: drawNotes, ticket: drawTicket, paper: drawPaper, speak: drawSpeak })[name](s, arg);
+}
+
+function drawHome(s) {
+  const all = stat(Object.keys(PART_ITEMS));
+  const w = wrongIds().length;
+  const last = S.tests[S.tests.length - 1];
+  const greet = all.done === 0 ? "Chào em! Mình cùng ôn cuối kỳ I nhé. Chọn một trạm để bắt đầu." :
+    all.p >= .9 ? "Tuyệt vời! Em đã ôn gần hết rồi. Thử thi thử 40 câu xem sao!" : `Em đã làm đúng ${all.done}/${all.total} câu. Cố lên!`;
+  s.innerHTML = `<div class="card"><div class="hero">${mascot()}<div class="bubble">${greet}</div></div>
+    <div class="row" style="margin-top:12px">${ring(all.p, Math.round(all.p * 100) + "%")}<div><b>Tiến độ ôn tập</b><div class="muted small">${esc(DATA.units)}</div>
+    ${last ? `<div class="small">Thi thử gần nhất: <b>${last.score.toFixed(2).replace(".", ",")}</b>/10</div>` : ""}
+    <div class="code"><span class="small">Mã của em:</span><input class="txt" id="code" placeholder="VD 10A-12" maxlength="12" value="${esc(S.code)}"></div>
+    <div class="muted small">Chỉ ghi lớp – số thứ tự, không ghi họ tên.</div></div></div></div>
+    <div class="stations">${STATIONS.map(st => { const x = stat(st.parts); return `<button class="station" style="border-color:${st.color}" onclick="go('station','${st.key}')">${ICONS[st.icon]}<div class="nm">${st.name}</div><div class="st">${stars(x.p)}</div><div class="bar"><i style="width:${x.p * 100}%"></i></div><div class="small muted">${x.done}/${x.total} câu</div></button>`; }).join("")}</div>
+    <div class="menu">
+      <button class="btn" onclick="go('test',{mirror:'A'})"><b>📋</b><span>Đề luyện A – 40 câu<br><span class="small">Cùng dạng, cùng thứ tự với đề kiểm tra</span></span></button>
+      <button class="btn" onclick="go('test',{mirror:'B'})"><b>📋</b><span>Đề luyện B – 40 câu<br><span class="small">Đề tương đương thứ hai</span></span></button>
+      <button class="btn ghost" onclick="go('test')"><b>🎲</b><span>Thi thử ngẫu nhiên – 60 phút<br><span class="small">Mỗi lần rút một đề khác từ kho câu</span></span></button>
+      <button class="btn" onclick="go('paper')"><b>📝</b><span>Đề kiểm tra thử<br><span class="small">Cấu trúc như đề KTCK I · 60 phút</span></span></button>
+      <button class="btn ghost" onclick="go('speak')"><b>🗣️</b><span>Luyện nói<br><span class="small">Chủ đề, gợi ý và đồng hồ đếm giờ</span></span></button>
+      <button class="btn ghost" onclick="go('practice',{wrong:1})" ${w ? "" : "disabled"}><b>🔁</b><span>Câu em hay sai (${w})</span></button>
+      <button class="btn ghost" onclick="go('notes','notes')"><b>📘</b><span>Sổ tay kiến thức</span></button>
+      <button class="btn ghost" onclick="go('notes','tips')"><b>💡</b><span>Mẹo làm bài</span></button>
+      <button class="btn ghost" onclick="go('ticket')"><b>🧾</b><span>Phiếu kết quả gửi thầy/cô</span></button>
+    </div>`;
+  $("#code").oninput = e => { S.code = e.target.value.trim(); save(); };
+}
+
+function drawStation(s, key) {
+  const st = STATIONS.find(x => x.key === key);
+  let html = `<div class="row"><div style="width:58px">${ICONS[st.icon]}</div><h2>Trạm ${st.name}</h2></div>`;
+  for (const p of st.parts) {
+    if (!PART_ITEMS[p] || !PART_ITEMS[p].length) continue;
+    const info = PART_INFO[p]; const x = stat([p]);
+    const groups = DATA.parts[p].filter(g => g.group);
+    if (groups.length) {
+      html += `<h3>${info[0]} ${info[1]}</h3><div class="muted small" style="margin-bottom:8px">${info[2]}</div>`;
+      groups.forEach(g => { const y = stat0(g.items); html += `<button class="part" onclick="go('practice',{gid:'${g.id}'})"><span class="ic" style="background:${st.color}">${p === "listen" ? (g.kind === "tf" ? "✔✖" : "🅰") : info[0]}</span><span class="gr"><span class="tt">${esc(g.title)}</span><div class="small muted">${p === "listen" ? (g.kind === "tf" ? "Đúng / Sai" : "Chọn A, B, C, D") + " · " : ""}${g.items.length} câu · đúng ${y.done}/${g.items.length}</div><div class="bar"><i style="width:${y.p * 100}%"></i></div></span><span>${stars(y.p)}</span></button>`; });
+    } else {
+      html += `<button class="part" onclick="go('practice',{part:'${p}'})"><span class="ic" style="background:${st.color}">${info[0]}</span><span class="gr"><span class="tt">${info[1]}</span><div class="small muted">${info[2]} · ${x.total} câu · đúng ${x.done}</div><div class="bar"><i style="width:${x.p * 100}%"></i></div></span><span>${stars(x.p)}</span></button>`;
+    }
+  }
+  s.innerHTML = `<div class="card">${html}</div>`;
+}
+function stat0(items) { const done = items.filter(i => S.res[i.id] && S.res[i.id].last === 1).length; return { done, p: items.length ? done / items.length : 0 }; }
+
+/* ---------- luyện tập ---------- */
+function drawPractice(s, arg) {
+  s.innerHTML = "";
+  const card = el("div", "card"); s.appendChild(card);
+  if (arg.gid) return practiceGroup(card, arg.gid);
+  let list;
+  if (arg.wrong) list = shuffle(wrongIds()).slice(0, 10).map(id => ITEMS[id]);
+  else {
+    const all = PART_ITEMS[arg.part];
+    const fresh = shuffle(all.filter(x => !S.res[x.id])), bad = shuffle(all.filter(x => S.res[x.id] && !S.res[x.id].last)), good = shuffle(all.filter(x => S.res[x.id] && S.res[x.id].last));
+    list = fresh.concat(bad, good).slice(0, 10);
+  }
+  const title = arg.wrong ? "🔁 Câu em hay sai" : PART_INFO[arg.part][0] + " " + PART_INFO[arg.part][1];
+  let k = 0, score = 0; const res = [];
+  const head = el("div"); const body = el("div"); card.append(head, body);
+  function step() {
+    head.innerHTML = `<h2>${title}</h2><div class="dots">${list.map((x, i) => `<i class="${i < k ? (res[i] ? "ok" : "bad") : i === k ? "cur" : ""}"></i>`).join("")}</div>`;
+    body.innerHTML = "";
+    if (k >= list.length) return endRound();
+    const item = list[k];
+    if (item.gid) { // câu thuộc bài nghe / đoạn văn
+      const g = GROUPS[item.gid];
+      if (g.part === "listen") body.appendChild(makePlayer(g.id, "practice"));
+      else body.appendChild(passageBox(g));
+    }
+    const q = makeQ(item, k + 1, "one", r => {
+      mark(item.id, r.ok); res[k] = r.ok; if (r.ok) { score++; beep(true); confetti(30); } else beep(false);
+      const nx = el("button", "btn", k + 1 < list.length ? "Câu tiếp ➜" : "Xem kết quả ➜"); nx.style.marginTop = "6px"; nx.onclick = () => { k++; step(); }; body.appendChild(nx);
+      head.querySelector(".dots").children[k].className = r.ok ? "ok" : "bad";
+    });
+    body.appendChild(q);
+  }
+  function endRound() {
+    const p = score / list.length;
+    body.innerHTML = `<div class="hero">${mascot(p < .5 ? "sad" : "")}<div class="bubble">${p === 1 ? "Xuất sắc! Đúng hết cả lượt!" : p >= .7 ? "Giỏi lắm! Ôn thêm vài câu sai là chắc." : "Không sao, mình làm lại câu sai nhé!"}</div></div>
+      <div class="score" style="margin:12px 0">${score}/${list.length}</div><div class="st" style="font-size:24px">${stars(p)}</div>`;
+    const r = el("div", "row"); r.style.marginTop = "12px";
+    const again = el("button", "btn", "Làm lượt tiếp ➜"); again.onclick = () => go("practice", arg);
+    const back = el("button", "btn ghost", "Về trạm"); back.onclick = () => go(arg.wrong ? "home" : "station", arg.wrong ? undefined : STATIONS.find(st => st.parts.includes(arg.part)).key);
+    r.append(again, back); body.appendChild(r);
+    if (p >= .7) confetti(90);
+  }
+  step();
+}
+function passageBox(g) {
+  const d = el("div", "passage");
+  d.innerHTML = `<h4>${esc(g.title)}</h4>` + esc(g.text).replace(/\((\d)\)\s*___/g, '<span class="blank">($1)</span>');
+  return d;
+}
+function practiceGroup(card, gid) {
+  const g = GROUPS[gid];
+  card.innerHTML = `<h2>${PART_INFO[g.part][0]} ${esc(g.title)}</h2>` + (g.part === "listen" ? `<div class="muted small" style="margin-bottom:8px">${g.kind === "tf" ? "Nghe và chọn True (Đúng) hay False (Sai)." : "Nghe và chọn đáp án đúng A, B, C hoặc D."} Đọc câu hỏi trước khi bấm nghe.</div>` : "");
+  if (g.part === "listen") card.appendChild(makePlayer(gid, "practice")); else card.appendChild(passageBox(g));
+  const qs = g.items.map((it, i) => { const q = makeQ(it, i + 1, "group"); card.appendChild(q); return q; });
+  const sub = el("button", "btn", "Nộp bài ✓"); card.appendChild(sub);
+  sub.onclick = () => {
+    let sc = 0; qs.forEach((q, i) => { const r = q.api.finish(); mark(g.items[i].id, r.ok); if (r.ok) sc++; });
+    sub.remove(); beep(sc >= g.items.length * .6); if (sc >= g.items.length * .8) confetti(90);
+    const out = el("div", "card"); out.style.marginTop = "10px";
+    out.innerHTML = `<div class="hero">${mascot(sc < g.items.length / 2 ? "sad" : "")}<div class="bubble">Em đúng <b>${sc}/${g.items.length}</b> câu. ${stars(sc / g.items.length)}</div></div>`;
+    const r = el("div", "row"); r.style.marginTop = "10px";
+    if (g.part === "listen") { const sc2 = scriptBox(gid); const b = el("button", "btn ghost", "📜 Xem lời bài nghe"); b.onclick = () => sc2.classList.toggle("on"); r.appendChild(b); out.appendChild(sc2); }
+    const again = el("button", "btn", "Làm lại bài này"); again.onclick = () => go("practice", { gid });
+    const back = el("button", "btn ghost", "Về trạm"); back.onclick = () => go("station", STATIONS.find(st => st.parts.includes(g.part)).key);
+    r.append(again, back); out.insertBefore(r, out.children[1] || null); card.appendChild(out);
+  };
+}
+
+/* ---------- thi thử ---------- */
+let TEST = null;
+function pick(part, n) {
+  const arr = DATA.parts[part] || []; const out = shuffle(arr).slice(0, n); return out;
+}
+function buildTest(mirror) {
+  const L = [], G = [], R = [], W = [];
+  if (mirror) {
+    for (const x of DATA.mirror[mirror]) {
+      if (x.g) { const g = GROUPS[x.g]; (g.part === "listen" ? L : R).push({ g }); }
+      else { const it = ITEMS[x.i]; (["pron", "gram", "sign"].includes(it.part) ? G : W).push({ it }); }
+    }
+    return [["I. LISTENING", "var(--listen)", L], ["II. LANGUAGE", "var(--lang)", G], ["III. READING", "var(--read)", R], ["IV. WRITING", "var(--write)", W]];
+  }
+  const spec = DATA.test; // [[key,n],...]
+  for (const [key, n] of spec) {
+    if (key.startsWith("listen-")) { const kind = key.split("-")[1]; shuffle(DATA.parts.listen.filter(g => g.kind === kind)).slice(0, n).forEach(g => L.push({ g })); }
+    else if (key === "cloze" || key === "read") pick(key, n).forEach(g => R.push({ g }));
+    else if (["pron", "gram", "sign"].includes(key)) pick(key, n).forEach(it => G.push({ it }));
+    else pick(key, n).forEach(it => W.push({ it }));
+  }
+  const order = ["pron", "gram", "sign"]; G.sort((a, b) => order.indexOf(a.it.part) - order.indexOf(b.it.part));
+  const worder = ["ord", "wd", "ch", "rw", "cb"]; W.sort((a, b) => worder.indexOf(a.it.part) - worder.indexOf(b.it.part));
+  return [["I. LISTENING", "var(--listen)", L], ["II. LANGUAGE", "var(--lang)", G], ["III. READING", "var(--read)", R], ["IV. WRITING", "var(--write)", W]];
+}
+function drawTest(s, arg) {
+  s.innerHTML = "";
+  const mirror = arg && arg.mirror;
+  const card = el("div", "card"); s.appendChild(card);
+  TEST = { qs: [], start: Date.now(), left: 60 * 60, done: false, mirror };
+  if (mirror) card.appendChild(el("h2", "", "📋 Đề luyện " + mirror + " <span class='small muted'>– cùng dạng, cùng thứ tự với đề kiểm tra</span>"));
+  const tb = el("div", "timer", `<span>⏱</span><span class="clock">60:00</span><span class="small muted">40 câu · 0,25 điểm/câu</span><button class="btn small done">Nộp bài</button>`);
+  card.appendChild(tb);
+  card.insertAdjacentHTML("beforeend", `<div class="muted small">Bài nghe chỉ được nghe <b>2 lần</b> như khi thi thật. Làm xong bấm <b>Nộp bài</b>.</div>`);
+  let n = 0;
+  for (const [name, color, arr] of buildTest(mirror)) {
+    card.appendChild(el("div", "sec", name)).style.background = color;
+    let lastPart = null;
+    for (const x of arr) {
+      if (x.g) {
+        const g = x.g;
+        if (g.part === "listen") { card.appendChild(el("div", "small muted", g.kind === "tf" ? "Nghe và chọn True / False:" : "Nghe và chọn A, B, C hoặc D:")); card.appendChild(makePlayer(g.id, "test")); }
+        else { card.appendChild(el("div", "small muted", g.part === "cloze" ? "Đọc đoạn văn, chọn từ đúng cho mỗi chỗ trống:" : "Đọc đoạn văn và trả lời câu hỏi:")); card.appendChild(passageBox(g)); }
+        g.items.forEach(it => { const q = makeQ(it, ++n, "test"); q._it = it; TEST.qs.push(q); card.appendChild(q); });
+      } else {
+        if (x.it.part !== lastPart) { lastPart = x.it.part; card.appendChild(el("div", "small muted", PART_INFO[lastPart][2] + ":")); }
+        const q = makeQ(x.it, ++n, "test"); q._it = x.it; TEST.qs.push(q); card.appendChild(q);
+      }
+    }
+  }
+  const sub = el("button", "btn", "Nộp bài ✓"); sub.style.width = "100%"; card.appendChild(sub);
+  const submit = force => {
+    const left = TEST.qs.filter(q => !q.api.answered()).length;
+    finishTest();
+  };
+  sub.onclick = () => submit(false); tb.querySelector(".done").onclick = () => submit(false);
+  const clock = tb.querySelector(".clock");
+  TEST.timer = setInterval(() => { TEST.left--; const m = Math.max(0, TEST.left); clock.textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); if (m <= 300) clock.style.color = "#fca5a5"; if (TEST.left <= 0) { toast("Hết giờ! Máy tự nộp bài."); submit(true); } }, 1000);
+}
+function finishTest() {
+  clearInterval(TEST.timer); TEST.done = true;
+  const by = { "Nghe": [0, 0], "Ngôn ngữ": [0, 0], "Đọc": [0, 0], "Viết": [0, 0] }; const wrong = [];
+  TEST.qs.forEach(q => { const r = q.api.check(); const sec = SEC_OF[q._it.part]; by[sec][1]++; if (r.ok) by[sec][0]++; else wrong.push(q._it); mark(q._it.id, r.ok); });
+  const right = Object.values(by).reduce((a, b) => a + b[0], 0);
+  const rec = { score: right * 0.25, right, total: TEST.qs.length, by, at: new Date().toISOString(), mins: Math.round((Date.now() - TEST.start) / 60000), wrong: wrong.map(x => x.id), kind: TEST.mirror ? "Đề luyện " + TEST.mirror : "Thi thử ngẫu nhiên" };
+  S.tests.push(rec); if (S.tests.length > 30) S.tests.shift(); save();
+  go("result", rec);
+}
+function drawResult(s, rec) {
+  const p = rec.score / 10;
+  const weak = Object.entries(rec.by).filter(([k, v]) => v[1] && v[0] / v[1] < .7).map(([k]) => k);
+  s.innerHTML = `<div class="card">${DEMO ? '<div class="demo">DỮ LIỆU THỬ</div>' : ""}<div class="hero">${mascot(p < .5 ? "sad" : "")}<div class="bubble">${p >= .8 ? "Rất tốt! Em sẵn sàng cho bài kiểm tra rồi." : p >= .5 ? "Khá rồi! Ôn thêm phần yếu nhé." : "Mình ôn lại từng trạm rồi thi thử lần nữa nhé!"}</div></div>
+    <div class="row" style="margin:14px 0"><div class="score">${rec.score.toFixed(2).replace(".", ",")}</div><div><b>/ 10 điểm</b><div class="muted small">${esc(rec.kind || "Thi thử")} · Đúng ${rec.right}/${rec.total} câu · ${rec.mins} phút</div></div></div>
+    ${Object.entries(rec.by).map(([k, v]) => `<div class="pbar"><b>${k}</b><div class="bar"><i style="width:${v[1] ? v[0] / v[1] * 100 : 0}%"></i></div><span>${v[0]}/${v[1]}</span></div>`).join("")}
+    ${weak.length ? `<div class="fb on bad" style="margin-top:10px">📌 Phần cần ôn thêm: <b>${weak.join(", ")}</b>. Vào trạm đó làm thêm vài lượt nhé.</div>` : `<div class="fb on ok" style="margin-top:10px">🎉 Phần nào cũng từ 70% trở lên!</div>`}
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="go('ticket')">🧾 Tạo phiếu kết quả</button><button class="btn ghost" onclick="go('test')">Thi thử đề ngẫu nhiên</button><button class="btn ghost" onclick="go('home')">Trang chủ</button></div></div>`;
+  if (rec.wrong.length) {
+    const c = el("div", "card"); c.style.marginTop = "12px"; c.innerHTML = `<h3>Xem lại ${rec.wrong.length} câu sai</h3>`;
+    rec.wrong.forEach((id, i) => { const it = ITEMS[id]; if (!it) return; const wrap = el("div"); if (it.gid && GROUPS[it.gid].part !== "listen" && it.part === "cloze") wrap.appendChild(el("div", "small muted", "Đoạn văn: " + esc(GROUPS[it.gid].title))); const q = makeQ(it, null, "test"); q.api.finish(); q.querySelector(".fb").className = "fb on bad"; wrap.appendChild(q); c.appendChild(wrap); });
+    s.appendChild(c);
+  }
+  if (p >= .8) confetti(120);
+}
+
+/* ---------- sổ tay, mẹo ---------- */
+function drawNotes(s, which) {
+  if (which === "tips") {
+    s.innerHTML = `<div class="card notes"><div class="hero">${mascot()}<div class="bubble">Mẹo nhỏ giúp em không mất điểm oan!</div></div><h3>💡 Mẹo làm bài</h3>${DATA.tips.map(t => `<div class="ln">💡 ${esc(t)}</div>`).join("")}
+    <h3>📋 Cấu trúc bài kiểm tra</h3><div class="ln">60 phút · 40 câu · mỗi câu 0,25 điểm</div><div class="ln"><b>I. Listening</b> (10 câu): nghe Đúng/Sai 5 câu + nghe chọn A, B, C, D 5 câu</div><div class="ln"><b>II. Language</b> (10 câu): phát âm 2 · ngữ pháp và từ vựng 8</div><div class="ln"><b>III. Reading</b> (10 câu): điền từ 5 · đọc hiểu 5</div><div class="ln"><b>IV. Writing</b> (10 câu): sắp xếp từ thành câu 2 · chọn câu đúng 3 · viết lại câu 5</div></div>`;
+    return;
+  }
+  let html = `<div class="card notes"><div class="hero">${mascot()}<div class="bubble">Đọc kĩ sổ tay rồi vào các trạm luyện nhé!</div></div>`;
+  for (const l of DATA.notes) {
+    if (l.startsWith("## ")) html += `<h3>${esc(l.slice(3))}</h3>`;
+    else { const i = l.indexOf(": "); html += `<div class="ln">${i > 0 && i < 40 ? "<b>" + esc(l.slice(0, i)) + ":</b> " + esc(l.slice(i + 2)) : esc(l)}</div>`; }
+  }
+  s.innerHTML = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") + "</div>";
+}
+
+/* ---------- phiếu kết quả ---------- */
+function chk(str) { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 99991; return String(h).padStart(5, "0"); }
+function drawTicket(s) {
+  const last = S.tests[S.tests.length - 1]; const best = S.tests.reduce((m, t) => Math.max(m, t.score), 0);
+  const all = stat(Object.keys(PART_ITEMS)); const now = new Date();
+  const d = last ? new Date(last.at) : now;
+  const when = d.toLocaleDateString("vi-VN") + " " + d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  const code = S.code || "(chưa ghi mã)";
+  s.innerHTML = `<div class="ticket">${DEMO ? '<div class="demo">DỮ LIỆU THỬ</div>' : ""}
+    <div class="row"><svg viewBox="0 0 48 48" width="40" height="40"><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#gA)"/><path d="M14 33V15l10 11 10-11v18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>PHIẾU KẾT QUẢ ÔN TẬP</b><div class="small">${esc(DATA.title)} · Cuối kỳ I · END-TERM QUEST</div></div></div>
+    <table><tr><td>Mã học sinh</td><td>${esc(code)}</td></tr><tr><td>Thời gian</td><td>${when}</td></tr>
+    <tr><td>${last ? esc(last.kind || "Thi thử") + " (gần nhất)" : "Thi thử gần nhất"}</td><td>${last ? last.score.toFixed(2).replace(".", ",") + " / 10" : "chưa thi"}</td></tr>
+    ${last ? Object.entries(last.by).map(([k, v]) => `<tr><td>&nbsp;&nbsp;· ${k}</td><td>${v[0]}/${v[1]} câu</td></tr>`).join("") : ""}
+    <tr><td>Điểm thi thử cao nhất</td><td>${S.tests.length ? best.toFixed(2).replace(".", ",") : "–"}</td></tr><tr><td>Số lần thi thử</td><td>${S.tests.length}</td></tr>
+    ${STATIONS.map(st => { const x = stat(st.parts); return `<tr><td>Trạm ${st.name}</td><td>${x.done}/${x.total} ${stars(x.p)}</td></tr>`; }).join("")}
+    ${S.paper ? `<tr><td>Đề kiểm tra thử (trắc nghiệm)</td><td>${S.paper.right}/${S.paper.total} câu · ${S.paper.obj.toFixed(2).replace('.', ',')} điểm</td></tr>` : ""}<tr><td>Mã xác nhận</td><td>${chk(code + (last ? last.score + last.at : "") + all.done)}</td></tr></table>
+    <p class="small" style="margin:10px 0 0">📸 Em chụp màn hình phiếu này gửi vào nhóm Zalo lớp cho thầy/cô.</p></div>
+    <div class="row" style="margin-top:12px">${S.code ? "" : '<span class="small">Chưa có mã: về Trang chủ ghi mã lớp – số thứ tự trước khi chụp.</span>'}<button class="btn ghost" onclick="go('home')">Trang chủ</button></div>`;
+}
+
+/* ---------- khởi động + chế độ chụp ---------- */
+function demoData() {
+  DEMO = true; S = { code: DATA.grade + "A-12", res: {}, tests: [] };
+  Object.values(ITEMS).forEach((it, i) => { if (i % 3) S.res[it.id] = { c: 1, w: 0, last: i % 7 ? 1 : 0 }; });
+  S.tests.push({ score: 8.25, right: 33, total: 40, by: { "Nghe": [8, 10], "Ngôn ngữ": [9, 10], "Đọc": [9, 10], "Viết": [7, 10] }, at: new Date().toISOString(), mins: 47, wrong: Object.keys(ITEMS).slice(0, 3) });
+}
+/* ---------- đề kiểm tra thử (cấu trúc như đề KTCK I) ---------- */
+let PAPER_STATE = null; let TICK = null;
+function drawPaper(s) {
+  s.innerHTML = "";
+  const card = el("div", "card"); s.appendChild(card);
+  PAPER_STATE = { qs: [], left: 60 * 60, done: false, timer: null, essay: null };
+  card.appendChild(el("h2", "", "📝 Đề kiểm tra thử"));
+  card.insertAdjacentHTML("beforeend", `<div class="muted small">Cấu trúc giống đề kiểm tra cuối kỳ I: 60 phút, 26 câu trắc nghiệm và 1 bài viết. Bài nghe chỉ được nghe 2 lần. Phần nói làm riêng ở mục <b>Luyện nói</b>.</div>`);
+  const tb = el("div", "timer", `<span>⏱</span><span class="clock">60:00</span><span class="small muted">Phần viết: 7,5 điểm</span><button class="btn small done">Nộp bài</button>`);
+  card.appendChild(tb);
+  let n = 0;
+  for (const sec of DATA.paper) {
+    card.appendChild(el("div", "sec", sec.sec)).style.background = sec.color;
+    for (const part of sec.parts) {
+      card.appendChild(el("div", "small muted", part.t));
+      if (part.g) {
+        const g = GROUPS[part.g];
+        card.appendChild(g.part === "listen" ? makePlayer(g.id, "test") : passageBox(g));
+        g.items.forEach(it => { const q = makeQ(it, ++n, "test"); q._it = it; PAPER_STATE.qs.push(q); card.appendChild(q); });
+      } else if (part.i) {
+        part.i.forEach(id => { const it = ITEMS[id]; const q = makeQ(it, ++n, "test"); q._it = it; PAPER_STATE.qs.push(q); card.appendChild(q); });
+      } else if (part.essay) {
+        const box = el("div", "q");
+        box.innerHTML = `<div class="qn">Câu ${++n}</div><div class="qt">Write a paragraph (about 100–120 words) about the benefits of volunteering in your community. Include a topic sentence, two supporting ideas with examples, and a concluding sentence.</div>`;
+        const ta = el("textarea", "txt"); ta.rows = 8; ta.placeholder = "Viết bài của em ở đây…"; ta.id = "essay-box";
+        const wc = el("div", "small muted", "0 từ (nên viết 100–120 từ)");
+        ta.oninput = () => { const w = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; wc.textContent = w + " từ (nên viết 100–120 từ)"; };
+        box.append(ta, wc);
+        box.insertAdjacentHTML("beforeend", `<div class="small muted" style="margin-top:8px">Tự đối chiếu: có câu chủ đề · có ý chính kèm ví dụ · có từ nối (first, also, finally) · dùng đúng thì và từ vựng Unit 4 · không lặp ý.</div>`);
+        PAPER_STATE.essay = ta; card.appendChild(box);
+      }
+    }
+  }
+  const sub = el("button", "btn", "Nộp bài ✓"); sub.style.width = "100%"; card.appendChild(sub);
+  sub.onclick = () => finishPaper();
+  tb.querySelector(".done").onclick = () => finishPaper();
+  const clock = tb.querySelector(".clock");
+  PAPER_STATE.timer = setInterval(() => {
+    PAPER_STATE.left--; const m = Math.max(0, PAPER_STATE.left);
+    clock.textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    if (m <= 300) clock.style.color = "#fca5a5";
+    if (PAPER_STATE.left <= 0) { toast("Hết giờ, bài được nộp tự động."); finishPaper(); }
+  }, 1000);
+}
+function finishPaper() {
+  if (!PAPER_STATE || PAPER_STATE.done) return;
+  clearInterval(PAPER_STATE.timer); PAPER_STATE.done = true;
+  let right = 0, unanswered = 0;
+  PAPER_STATE.qs.forEach(q => {
+    if (!q.api.answered()) unanswered++;
+    const r = q.api.finish(); mark(q._it.id, r.ok); if (r.ok) right++;
+  });
+  const total = PAPER_STATE.qs.length; const obj = right * 0.25;
+  S.paper = { right, total, obj, at: new Date().toISOString() }; save();
+  const words = PAPER_STATE.essay && PAPER_STATE.essay.value.trim() ? PAPER_STATE.essay.value.trim().split(/\s+/).length : 0;
+  const out = el("div", "card"); out.style.marginTop = "12px";
+  out.innerHTML = `<div class="hero">${mascot(obj < total * .125 ? "sad" : "")}<div class="bubble">Phần trắc nghiệm: <b>${right}/${total}</b> câu đúng.</div></div>
+    <div class="row" style="margin:12px 0"><div class="score">${obj.toFixed(2).replace(".", ",")}</div><div><b>/ 6,5 điểm trắc nghiệm</b><div class="muted small">${unanswered ? "Còn " + unanswered + " câu chưa làm · " : ""}Bài viết: ${words} từ</div></div></div>
+    <div class="fb on" style="background:rgba(255,255,255,.06);border:1px solid var(--line)">Bài viết (1,0 điểm) và phần nói (2,5 điểm) do thầy/cô chấm theo hướng dẫn chấm. Em đối chiếu bài viết với gợi ý ở Part 4 và phần nói ở mục <b>Luyện nói</b>.</div>`;
+  const r = el("div", "row"); r.style.marginTop = "12px";
+  const again = el("button", "btn", "Làm đề khác ➜"); again.onclick = () => go("paper");
+  const back = el("button", "btn ghost", "Trang chủ"); back.onclick = () => go("home");
+  r.append(again, back); out.appendChild(r);
+  const s = $("#s-paper"); s.querySelector(".card").appendChild(out);
+  beep(obj >= total * .125); if (obj >= 5) confetti(90);
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- luyện nói ---------- */
+function drawSpeak(s) {
+  s.innerHTML = "";
+  const card = el("div", "card"); s.appendChild(card);
+  card.innerHTML = `<h2>🗣️ Luyện nói</h2>
+    <div class="muted small">Theo cấu trúc phần Kỹ năng nói: giới thiệu bản thân, nói về một chủ đề (chuẩn bị 5 phút, nói tối đa 3 phút), rồi trả lời câu hỏi ngắn.</div>
+    <h3>1. Giới thiệu bản thân</h3><div class="ln">${esc(DATA.speakIntro)}</div>
+    <h3>2. Chọn chủ đề</h3><div class="menu" id="spk-topics"></div><div id="spk-body" style="margin-top:12px"></div>
+    <h3>Tự đối chiếu theo tiêu chí</h3>${DATA.speakRubric.map(r => `<div class="ln">☐ ${esc(r)}</div>`).join("")}`;
+  const menu = card.querySelector("#spk-topics");
+  DATA.speakTopics.forEach((tp, i) => {
+    const b = el("button", "btn ghost", `<b>${i + 1}</b><span>${esc(tp.title)}<br><span class="small">${esc(tp.unit)}</span></span>`);
+    b.onclick = () => showTopic(i); menu.appendChild(b);
+  });
+  const rnd = el("button", "btn", "<b>🎲</b><span>Bốc thăm ngẫu nhiên</span>");
+  rnd.onclick = () => showTopic(Math.floor(Math.random() * DATA.speakTopics.length)); menu.appendChild(rnd);
+  function showTopic(i) {
+    const tp = DATA.speakTopics[i]; const body = card.querySelector("#spk-body");
+    if (TICK) { clearInterval(TICK); TICK = null; }
+    body.innerHTML = `<div class="passage"><h4>${esc(tp.title)}</h4><p>${esc(tp.task)}</p><p><b>Gợi ý:</b></p><ul>${tp.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
+      <div class="small muted"><b>Câu hỏi ngắn của thầy/cô:</b></div><ul>${tp.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
+      <div class="row"><button class="btn" id="spk-prep">⏱ Chuẩn bị 5 phút</button><button class="btn ghost" id="spk-talk">🎤 Nói 3 phút</button></div>
+      <div class="timer"><span>⏱</span><span class="clock" id="spk-clock">--:--</span><span class="small muted" id="spk-state">Chưa bắt đầu</span></div>`;
+    body.querySelector("#spk-prep").onclick = () => countdown(300, "Đang chuẩn bị");
+    body.querySelector("#spk-talk").onclick = () => countdown(180, "Đang nói");
+  }
+  function countdown(secs, label) {
+    if (TICK) clearInterval(TICK);
+    let left = secs; const clock = card.querySelector("#spk-clock"), st = card.querySelector("#spk-state");
+    const show = () => { clock.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); };
+    st.textContent = label; show();
+    TICK = setInterval(() => {
+      left--; show();
+      if (left <= 0) { clearInterval(TICK); TICK = null; st.textContent = "Hết giờ"; beep(true); toast("Hết giờ!"); }
+    }, 1000);
+  }
+}
+
+(function start() {
+  if (HASH.get("mau")) demoData();
+  const h = location.hash.slice(1).split("&")[0];
+  if (h === "tram") go("station", HASH.get("tram") || "nghe");
+  else if (h.startsWith("tram=")) go("station", h.split("=")[1]);
+  else if (h.startsWith("lam=")) go("practice", { part: h.split("=")[1] });
+  else if (h.startsWith("nhom=")) go("practice", { gid: h.split("=")[1] });
+  else if (h === "thi") go("test");
+  else if (h.startsWith("de=")) go("test", { mirror: h.split("=")[1] });
+  else if (h === "ketqua") go("result", S.tests[0] || { score: 0, right: 0, total: 40, by: { "Nghe": [0, 0], "Ngôn ngữ": [0, 0], "Đọc": [0, 0], "Viết": [0, 0] }, mins: 0, wrong: [] });
+  else if (h === "phieu") go("ticket");
+  else if (h === "de") go("paper");
+  else if (h === "noi") go("speak");
+  else if (h === "sotay") go("notes", "notes");
+  else if (h === "meo") go("notes", "tips");
+  else go("home");
+})();
+</script>
+</body>
+</html>
